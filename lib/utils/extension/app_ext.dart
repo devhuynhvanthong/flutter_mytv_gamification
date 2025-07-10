@@ -50,23 +50,6 @@ extension StringFormat on String {
 }
 
 extension IntExtension on int? {
-  String convertToTimeUnit(BuildContext context) {
-    AppLocalizations localizations = AppLocalizations.of(context)!;
-    if (this == null) return localizations.format_ss(0);
-    Duration duration = Duration(seconds: this!);
-    int hours = duration.inHours;
-    int minutes = duration.inMinutes.remainder(60);
-    int seconds = duration.inSeconds.remainder(60);
-
-    final buffer = StringBuffer();
-
-    if (hours > 0) {
-      buffer.write(localizations.format_hh(hours));
-    }
-    buffer.write(' ${localizations.format_mm(minutes)} ${localizations.format_ss(seconds)}');
-    return buffer.toString().trim();
-  }
-
   String convertToTime() {
     if (this == null) return "00:00";
     String twoDigits(int n) => n.toString().padLeft(2, '0');

@@ -29,7 +29,7 @@ abstract class BaseBloc<Event extends BaseEvent, State extends BaseState>
     if (isShowLoading) {
       AppController.showLoading();
     }
-    return apiService.postRequester<T>(path,
+    await apiService.postRequester<T>(path,
         fromJsonT: fromJsonT,
         isReAuthenticate: isReAuthenticate,
         queryParameters: queryParameters,
@@ -44,33 +44,4 @@ abstract class BaseBloc<Event extends BaseEvent, State extends BaseState>
     }, onError: onError);
   }
 
-  @protected
-  Future<void> getRequester<T>(String path,
-      {Map<String, dynamic>? queryParameters,
-      required T Function(Object?) fromJsonT,
-      Map<String, dynamic>? data,
-      isReAuthenticate = true,
-      required Function(T? response) onSuccess,
-      bool isShowLoading = true,
-      Function()? onFailed,
-      Function()? onFinally,
-      Function(Exception error)? onError,
-      bool isShowError = true}) async {
-    if (isShowLoading) {
-      AppController.showLoading();
-    }
-    return apiService.getRequest(path,
-        fromJsonT: fromJsonT,
-        data: data,
-        isReAuthenticate: isReAuthenticate,
-        isShowError: isShowError,
-        queryParameters: queryParameters,
-        onSuccess: onSuccess,
-        onFailed: onFailed, onFinally: () {
-      if (isShowLoading) {
-        AppController.dismissLoading();
-      }
-      if (onFinally != null) onFinally();
-    }, onError: onError);
-  }
 }

@@ -6,8 +6,9 @@ import 'package:b2c_app_htv_phone_flutter/di/get_it_setup.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/controller/app_controller.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/model/device_info/device_info.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
+import 'package:b2c_app_htv_phone_flutter/repositorys/model/profile/profile.dart';
 import 'package:b2c_app_htv_phone_flutter/router/router_config.dart';
+import 'package:b2c_app_htv_phone_flutter/services/secure_storage.dart';
 import 'package:b2c_app_htv_phone_flutter/state_management/app_state/app_bloc.dart';
 import 'package:b2c_app_htv_phone_flutter/state_management/app_state/app_state.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -23,8 +24,8 @@ final Stopwatch appStopwatch = Stopwatch()..start();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await _setupConfigPreparation();
+  configureDependencies();
+  AppController.setupPortrait();
 
   runApp(MultiBlocProvider(providers: [
     BlocProvider<AppBloc>(create: (_) => AppBloc()),
@@ -42,7 +43,6 @@ class AppInitializer extends StatefulWidget {
 
 class _AppInitializer extends State<AppInitializer>
     with AutomaticKeepAliveClientMixin {
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -58,12 +58,7 @@ class _AppInitializer extends State<AppInitializer>
                   seedColor: Colors.black,
                   brightness: Brightness.dark,
                   surface: Colors.black,
-                ).copyWith(surface: Colors.black),
-                navigationBarTheme: NavigationBarThemeData(
-                  backgroundColor: AppColor.colorBottomNavigationBar,
-                  labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-                  indicatorColor: Colors.transparent,
-                )),
+                ).copyWith(surface: Colors.black)),
             routerConfig: routerConfig,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -71,8 +66,7 @@ class _AppInitializer extends State<AppInitializer>
             debugShowCheckedModeBanner: false,
             builder: (context, child) {
               return Scaffold(
-                  body: SafeArea(
-                      child: Stack(children: [
+                  body: Stack(children: [
                 child ?? SizedBox.shrink(),
                 BlocSelector<AppBloc, AppState, bool>(
                   selector: (state) => state.isShowLoading,
@@ -84,64 +78,10 @@ class _AppInitializer extends State<AppInitializer>
                     return const SizedBox.shrink();
                   },
                 ),
-              ])));
+              ]));
             }));
   }
 
   @override
   bool get wantKeepAlive => true;
-}
-
-Future<void> _setupConfigPreparation() async {
-  await AppController.setupEnv();
-  configureDependencies();
-  await _setupDeviceInfo();
-  AppController.setupPortrait();
-}
-
-Future<void> _setupDeviceInfo() async {
-  DataStorage dataStorage = GetIt.instance.get<DataStorage>();
-
-  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-  PackageInfo packageInfo = await PackageInfo.fromPlatform();
-
-  String deviceId;
-  String deviceName;
-  String deviceModel;
-  String deviceVersion;
-  String osVersion;
-  String versionName;
-  String versionNumber;
-  String osSDKVersion;
-
-  if (Platform.isAndroid) {
-    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    deviceId = await AndroidId().getId() ?? "unknown";
-    deviceName = "${androidInfo.manufacturer} ${androidInfo.model}";
-    deviceModel = androidInfo.model;
-    deviceVersion = androidInfo.version.release;
-    osSDKVersion = androidInfo.version.sdkInt.toString();
-    osVersion = androidInfo.version.release;
-  } else {
-    IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-    deviceId = iosInfo.identifierForVendor ?? "unknown";
-    deviceName = iosInfo.name;
-    deviceModel = iosInfo.model;
-    deviceVersion = iosInfo.systemVersion;
-    osVersion = iosInfo.systemName;
-    osSDKVersion = iosInfo.systemVersion;
-  }
-  versionName = packageInfo.version;
-  versionNumber = packageInfo.buildNumber;
-
-  dataStorage.deviceInfo = DeviceInfo(
-    deviceId: deviceId,
-    deviceName: deviceName,
-    deviceModel: deviceModel,
-    deviceVersion: deviceVersion,
-    osVersion: osVersion,
-    versionName: versionName,
-    versionNumber: versionNumber,
-    osSDKVersion: osSDKVersion,
-  );
 }

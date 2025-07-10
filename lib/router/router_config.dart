@@ -11,9 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-final navigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final routerConfig = GoRouter(
-    navigatorKey: navigatorKey,
+    navigatorKey: rootKey,
     initialLocation: Routes.splashScreen,
     routes: [
       GoRoute(

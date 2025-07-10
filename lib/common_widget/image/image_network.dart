@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../repositorys/data/app_assets_image.dart';
+import '../../repositorys/data/app_assets.dart';
 
 class ImageNetwork extends StatefulWidget {
   const ImageNetwork(this.url,

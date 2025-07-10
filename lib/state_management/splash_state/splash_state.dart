@@ -1,14 +1,17 @@
 import '../../base/state/base_state.dart';
 
 class SplashState extends BaseState {
-  final bool? goToHome;
+  final bool? isGoToHome;
+  final Duration currentPosition;
 
-  SplashState({this.goToHome});
+  SplashState({this.isGoToHome, this.currentPosition = Duration.zero});
 
-  SplashState copyWith({bool? goToHome}) {
-    return SplashState(goToHome: goToHome ?? this.goToHome);
+  SplashState copyWith({bool? isGoToHome, Duration? currentPosition}) {
+    return SplashState(
+        isGoToHome: isGoToHome ?? this.isGoToHome,
+        currentPosition: currentPosition ?? this.currentPosition);
   }
 
   @override
-  List<Object?> get props => [goToHome];
+  List<Object?> get props => [isGoToHome, currentPosition];
 }

@@ -7,7 +7,7 @@ import 'package:b2c_app_htv_phone_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/data/urls.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/model/authed/authed.dart';
 import 'package:b2c_app_htv_phone_flutter/repositorys/model/device_info/device_info.dart';
-import 'package:b2c_app_htv_phone_flutter/services/app_store.dart';
+import 'package:b2c_app_htv_phone_flutter/repositorys/model/profile/profile.dart';
 import 'package:b2c_app_htv_phone_flutter/services/secure_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -21,7 +21,6 @@ class ApiService extends HandleResponseApi {
   final EnvironmentApp _environment = GetIt.instance<EnvironmentApp>();
   final DataStorage _dataStorage = GetIt.instance<DataStorage>();
   final SessionManager _sessionManager = GetIt.instance<SessionManager>();
-  final AppStoreManager _appStoreManager = GetIt.instance<AppStoreManager>();
 
   Map<String, String?> mParamDefaults() {
     DeviceInfo deviceInfo = _dataStorage.deviceInfo;
@@ -38,11 +37,19 @@ class ApiService extends HandleResponseApi {
       "platform": _environment.getPlatForm(),
     };
 
-    if (_dataStorage.authed != null) {
+    Profile? profile = _dataStorage.profile;
+    if (profile != null) {
       map.addAll({
-        "device_id": _dataStorage.authed?.deviceId,
-        "member_id": _dataStorage.authed?.memberId,
-        "profile_id": _dataStorage.authed?.profileId,
+        "device_id": profile.deviceId,
+        "member_id": profile.memberId,
+        "profile_id": profile.profileId,
+      });
+    }
+    Authed? authed = _sessionManager.authed;
+    if (authed != null) {
+      map.addAll({
+        "userHashCode": authed.userHashCode,
+        "tokenGame": authed.tokenGame,
       });
     }
 
@@ -53,99 +60,34 @@ class ApiService extends HandleResponseApi {
         "req_id": _dataStorage.getRequestId(),
       };
 
-  Future<Map<String, String>> _mHeaderDefault() async {
+  Map<String, String> _mHeaderDefault() {
     Map<String, String> map = {
       "Content-Type": "application/x-www-form-urlencoded",
     };
 
-    String? session = await _sessionManager.getAccessToken(true);
-    if (session != null) {
-      map.addAll({"Authorization": session});
-    }
+    String session = _sessionManager.getAccessToken(true);
+    map.addAll({"Authorization": session});
+
     return map;
   }
 
   final LogInterceptor _interceptor = LogInterceptor(
-    // Log request
     request: true,
-    // Log body của request
     requestBody: true,
-    // Log header của request
     requestHeader: true,
-    // Log body của response
     responseBody: true,
-    // Không cần log header response
     responseHeader: false,
-    // Log lỗi nếu có
     error: true,
   );
 
-  Future<Dio> get _dioBaseService async => Dio(BaseOptions(
+  Dio get _dioBaseService => Dio(BaseOptions(
         queryParameters: _mQueryDefaults,
         baseUrl: _environment.getBaseUrl(),
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
-        headers: await _mHeaderDefault(),
+        headers: _mHeaderDefault(),
       ))
         ..interceptors.add(_interceptor);
-
-  Future<void> getRequest<T>(String path,
-      {Map<String, dynamic>? queryParameters,
-      required T Function(Object?) fromJsonT,
-      Map<String, dynamic>? data,
-      bool? isReAuthenticate,
-      required Function(T? response) onSuccess,
-      Function()? onFailed,
-      Function()? onFinally,
-      Function(Exception error)? onError,
-      bool isShowError = true}) async {
-    Dio dio = await _dioBaseService;
-    final String key = DateTime.now().millisecondsSinceEpoch.toString();
-    try {
-      final queryParametersLocal = queryParameters ?? {};
-      queryParametersLocal.addAll(mParamDefaults());
-      queryParametersLocal.addAll(_mQueryDefaults);
-      String logStart =
-          "Start Request: $key ========= ${dio.options.baseUrl}$path =========\n"
-          "-- Method: GET\n\n"
-          "-- Headers Default:";
-      dio.options.headers.forEach((key, value) {
-        logStart += "\n\t\t\t+ $key: $value";
-      });
-      logStart += "\n\n-- Query parameters: $queryParametersLocal\n"
-          "-- Data: $data";
-      log(logStart);
-      Response response = await dio.get(path,
-          queryParameters: queryParametersLocal, data: data);
-      final baseResponse = BaseResponse.fromJson(response.data, fromJsonT);
-      handleResponse(baseResponse,
-          isShowError: isShowError,
-          isReAuthenticate: isReAuthenticate ?? true, onSuccess: () {
-        onSuccess(baseResponse.data);
-      }, onFinally: () {
-        if (onFinally != null) {
-          onFinally();
-        }
-      });
-
-      log("End Request: $key ========= ${dio.options.baseUrl}$path =========\n\n"
-          "-- Response Success:\n${jsonEncode(response.data)}\n\n"
-          "================== END POST REQUEST ==================");
-    } catch (error) {
-      log("End Request: $key ========= ${dio.options.baseUrl}$path =========\n"
-          "-- Error:\n$error\n"
-          "========= END POST REQUEST =========");
-      if (onFinally != null) {
-        onFinally();
-      }
-      if (isShowError) {
-        handleErrorApi();
-      }
-      if (error is Exception && onError != null) {
-        onError(error);
-      }
-    }
-  }
 
   Future<void> postRequester<T>(String path,
       {Map<String, dynamic>? queryParameters,
@@ -157,7 +99,7 @@ class ApiService extends HandleResponseApi {
       Function()? onFinally,
       Function(Exception error)? onError,
       bool isShowError = true}) async {
-    Dio dio = await _dioBaseService;
+    Dio dio = _dioBaseService;
 
     final String key = DateTime.now().millisecondsSinceEpoch.toString();
     try {
@@ -175,8 +117,8 @@ class ApiService extends HandleResponseApi {
       dio.options.headers.forEach((key, value) {
         logStart += "\n\t\t\t+ $key: $value";
       });
-      logStart += "\n\n-- Query parameters: $queryParametersLocal\n"
-          "-- Data: $dataLocal";
+      logStart += "\n\n-- Query parameters: ${Uri(queryParameters: queryParametersLocal).query}\n"
+          "-- Data: ${Uri(queryParameters: dataLocal).query}";
 
       log(logStart);
       Response response = await dio.post(path,
@@ -187,6 +129,18 @@ class ApiService extends HandleResponseApi {
           "========= END POST REQUEST =========");
       handleResponse(baseResponse,
           isShowError: isShowError,
+          onRetry: () {
+            postRequester(path,
+                queryParameters: queryParameters,
+                data: data,
+                isReAuthenticate: isReAuthenticate,
+                fromJsonT: fromJsonT,
+                onSuccess: onSuccess,
+                onFinally: onFinally,
+                onFailed: onFailed,
+                onError: onError,
+                isShowError: isShowError);
+          },
           isReAuthenticate: isReAuthenticate ?? true, onSuccess: () {
         onSuccess(baseResponse.data);
       }, onFinally: () {
@@ -212,10 +166,17 @@ class ApiService extends HandleResponseApi {
 
   @override
   Future<void> reAuthenticate(
-      {int countReAuthed = 1, required VoidCallback onError}) async {
+      {int countReAuthed = 1,
+      required VoidCallback onError,
+      required VoidCallback onRetry}) async {
     void checkReAuthenticate() {
       if (countReAuthed < 3) {
-        reAuthenticate(countReAuthed: countReAuthed - 1, onError: onError);
+        Future.delayed(const Duration(microseconds: 150)).then((value) => {
+              reAuthenticate(
+                  countReAuthed: countReAuthed + 1,
+                  onError: onError,
+                  onRetry: onRetry)
+            });
       } else {
         onError();
       }
@@ -225,27 +186,22 @@ class ApiService extends HandleResponseApi {
         fromJsonT: (obj) => Authed.fromJson(obj as Map<String, dynamic>),
         isReAuthenticate: false,
         isShowError: false,
+        data: {
+          "reauthen ": "1",
+        },
         onSuccess: (response) {
-          String accessToken = response?.session ?? "";
+          String accessToken = response?.tokenGame ?? "";
           if (response == null || accessToken.isEmpty) {
             return checkReAuthenticate();
           }
-          _sessionManager.setAccessToken(accessToken);
-          _appStoreManager.setAuthedData(response);
-          _dataStorage.authed = response;
+          _sessionManager.authed = response;
+          onRetry();
         },
         onError: (error) {
           checkReAuthenticate();
         },
-        onFinally: () {
+        onFailed: () {
           checkReAuthenticate();
         });
-  }
-
-  @override
-  void cleanData() {
-    _dataStorage.reset();
-    _appStoreManager.reset();
-    _sessionManager.clean();
   }
 }

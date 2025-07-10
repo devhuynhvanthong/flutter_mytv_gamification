@@ -1,24 +1,22 @@
 import 'package:b2c_app_htv_phone_flutter/base/base_secure_store.dart';
+import 'package:b2c_app_htv_phone_flutter/repositorys/model/authed/authed.dart';
 import 'package:injectable/injectable.dart';
 
 @Singleton()
-class SessionManager extends BaseSecureStorage {
-  static const String _accessTokenKey = "ACCESS_TOKEN";
+class SessionManager {
+  late String _accessToken;
+  Authed? authed;
 
-  Future<String?> getAccessToken([bool isBearer = false]) async {
-    String? assessToken = await readValue(_accessTokenKey);
+  String getAccessToken([bool isBearer = false]) {
+    String assessToken = _accessToken;
 
-    if (isBearer && assessToken != null) {
+    if (isBearer) {
       return "Bearer $assessToken";
     }
     return assessToken;
   }
 
   void setAccessToken(String value) {
-    write(_accessTokenKey, value);
-  }
-
-  Future<bool> isLoginSuccess() async {
-    return await getAccessToken() != null;
+    _accessToken = value;
   }
 }
