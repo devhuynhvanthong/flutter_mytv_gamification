@@ -1,0 +1,67 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+*.freezed.dart
+*.g.dart
+*~
+lib/di/get_it_setup.config.dart
+*.env
+assets/env/
+.metadata
+lib/l10n/generated
+pubspec.lock
+
+# iOS
+**/Generated.xcconfig
+ios/Pods/                       # CocoaPods install
+ios/Runner.xcworkspace/         # Xcode workspace do CocoaPods tạo
+ios/.symlinks/                  # symlink đến plugins
+ios/Flutter/Flutter.framework   # engine binary
+ios/Flutter/Flutter.podspec     # podspec
+**/xcuserdata/                  # user-specific Xcode data
+*.xcuserstate                   # lock file của Xcode
+/ios/Podfile.lock

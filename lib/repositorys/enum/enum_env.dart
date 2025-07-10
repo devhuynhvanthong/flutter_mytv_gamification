@@ -1,0 +1,4 @@
+enum EnumEnvironment {
+  online,
+  staging;
+}

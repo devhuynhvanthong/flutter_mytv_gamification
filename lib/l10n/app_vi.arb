@@ -1,0 +1,150 @@
+{
+  "appTitle": "HTVm",
+  "login": "Đăng nhập",
+  "login_input_hint": "Nhập số điện thoại",
+  "login_input_label": "Số điện thoại",
+  "policy_term_1": "Tôi đã đọc và đồng ý với các ",
+  "policy_term_2": " và ",
+  "policy_term_3": " của HTV",
+  "term": "Điều khoản sử dụng",
+  "privacy_policy": "Chính sách bảo mật",
+  "footer_1": "Sản phẩm của",
+  "footer_2": "Vui lòng liên hệ 1800xxxx để được hỗ trợ",
+  "setup_env_title": "Thiết lập môi trường",
+  "online_env": "Online",
+  "staging_env": "Staging",
+  "password_label": "Nhập mật khẩu xác thực",
+  "password_hint": "Mật khẩu",
+  "close": "Đóng",
+  "verify": "Xác thực",
+  "password_incorrect_validate": "Xác thực mật khẩu thất bại!",
+  "save": "Lưu",
+  "transfer_environment": "Đã chuyển môi trường",
+  "verify_code": "Mã xác nhận",
+  "description_otp": "Nhập mã OTP được gửi về số điện thoại {phone} để xác nhận.",
+  "@description_otp": {
+    "description": "Sử dụng description của màn hình OTP thay số điện thoại vào",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "you_not_receive_code": "Bạn chưa nhận được mã?",
+  "send_otp_again": "Gửi lại OTP",
+  "event_live": "Đang diễn ra",
+  "event_coming_soon": "Sắp diễn ra",
+  "event_end": "Đã kết thúc",
+  "event_start_at": "Bắt đầu lúc {time}",
+  "@event_start_at": {
+    "description": "Thay thời gian bắt đầu vào",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "live": "Trực tiếp",
+  "channel_list": "Danh sách kênh",
+  "live_broadcast_schedule": "Lịch phát sóng",
+  "validate_live_broadcast_schedule_empty": "Không có lịch phát sóng",
+  "validate_channel_list_empty": "Không có danh sách kênh",
+  "validate_propose_list_empty": "Không có danh sách đề xuất",
+  "validate_similar_list_empty": "Không có danh sách tương tự",
+  "validate_episodes_list_empty": "Không có danh sách tập",
+  "collapse": "Thu gọn ▲",
+  "view_more": "Xem thêm ▼",
+  "shared_player": "{domain}/shared/detail?contentId={contentId}&typeID={typeID}seasonId={seasonId}",
+  "@shared_player": {
+    "description": "Shared deeplink player",
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      },
+      "contentId": {
+        "type": "String"
+      },
+      "typeID": {
+        "type": "String"
+      },
+      "seasonId": {
+        "type": "String"
+      }
+    }
+  },
+  "comment_vod": "Bình luận ({count})",
+  "@comment_vod": {
+    "description": "Bình luận Vod",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partition_list": "Danh sách tập",
+  "partition_description_vod": "{count} tập",
+  "@partition_description_vod": {
+    "description": "Mô tập Vod",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "add_comment": "Thêm bình luận...",
+  "episodes": "Các tập",
+  "propose": "Đề xuất",
+  "similar": "Tương tự",
+  "format_ss": "{value} giây",
+  "@format_ss": {
+    "description": "Giây",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "format_mm": "{value} phút",
+  "@format_mm": {
+    "description": "Phút",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "format_hh": "{value} giờ",
+  "@format_hh": {
+    "description": "Giờ",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "skip": "Bỏ qua",
+  "add_my_list": "Thêm vào danh sách",
+  "feedback": "Phản ánh ý kiến",
+  "feature_under_development": "Tính năng đang phát triển",
+  "validate_schedule_empty": "Không có lịch phát sóng",
+  "live_button": "LIVE",
+  "season_list": "Danh sách mùa",
+  "comment_title": "Bình luận",
+  "validate_comment_empty": "Không có danh sách bình luận",
+  "edit": "Chỉnh sửa",
+  "delete": "Xóa",
+  "cancel": "Hủy",
+  "notification": "Thông báo",
+  "version_notification": "(Ver {version})",
+  "@version_notification": {
+    "description": "Phiên bản ứng dụng",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "confirm_delete_comment": "Quý khách có chắc chắn muốn xóa bình luận này không?",
+  "continue_title": "Tiếp tục",
+  "validate_error_api": "Opps! Đã có lỗi xảy ra từ máy chủ.\nVui lòng thử lại sau."
+}
