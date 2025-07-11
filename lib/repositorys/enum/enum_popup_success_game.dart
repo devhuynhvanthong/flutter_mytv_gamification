@@ -1,3 +1,6 @@
 enum EnumPopupSuccessGame {
-  addTurnFirstDay
+  addTurnFirstDay,
+  wishYouLuck,
+  artifact,
+  turnEnds
 }

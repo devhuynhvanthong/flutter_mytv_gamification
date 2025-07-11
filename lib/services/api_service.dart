@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:ui';
 
-import 'package:b2c_app_htv_phone_flutter/exception_handler/handle_error_api.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/data_store.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/urls.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/authed/authed.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/device_info/device_info.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/profile/profile.dart';
-import 'package:b2c_app_htv_phone_flutter/services/secure_storage.dart';
+import 'package:b2c_mytv_gamification_flutter/exception_handler/handle_error_api.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/urls.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/authed/authed.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/device_info/device_info.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/profile/profile.dart';
+import 'package:b2c_mytv_gamification_flutter/services/secure_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
@@ -46,10 +46,12 @@ class ApiService extends HandleResponseApi {
       });
     }
     Authed? authed = _sessionManager.authed;
-    if (authed != null) {
+    String? userHashCode = authed?.userHashCode?.trim();
+    String? tokenGame = authed?.tokenGame?.trim();
+    if (authed != null && userHashCode != null && tokenGame != null) {
       map.addAll({
-        "userHashCode": authed.userHashCode,
-        "tokenGame": authed.tokenGame,
+        "userHashCode": Uri.encodeComponent(userHashCode),
+        "tokenGame": Uri.encodeComponent(tokenGame),
       });
     }
 
@@ -83,8 +85,8 @@ class ApiService extends HandleResponseApi {
   Dio get _dioBaseService => Dio(BaseOptions(
         queryParameters: _mQueryDefaults,
         baseUrl: _environment.getBaseUrl(),
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
+        connectTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
         headers: _mHeaderDefault(),
       ))
         ..interceptors.add(_interceptor);
@@ -129,6 +131,7 @@ class ApiService extends HandleResponseApi {
           "========= END POST REQUEST =========");
       handleResponse(baseResponse,
           isShowError: isShowError,
+          onFailed: onFailed,
           onRetry: () {
             postRequester(path,
                 queryParameters: queryParameters,

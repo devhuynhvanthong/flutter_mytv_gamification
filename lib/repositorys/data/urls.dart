@@ -7,4 +7,5 @@ class Urls {
   static const getListMission = "$_pathBasePrefix/getListMissionForUser";
   static const getHistoryBonus = "$_pathBasePrefix/getUserActionHistory";
   static const getListBonus = "$_pathBasePrefix/getListBonus";
+  static const spinWheel = "$_pathBasePrefix/spinWheel";
 }

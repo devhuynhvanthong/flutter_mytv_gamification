@@ -1,7 +1,9 @@
 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class AppTheme {
   AppTheme._privateConstructor();
 
-  static const double radiusDefault = 8;
+  static double get radiusDefault => 8.r;
   static const double ratioHeightPlayerDefault = 0.27;
 }

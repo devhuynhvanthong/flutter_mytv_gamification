@@ -1,5 +1,5 @@
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/app_assets.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:flutter/cupertino.dart';
 
 class TextGameWidget extends StatelessWidget {

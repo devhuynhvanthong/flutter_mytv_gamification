@@ -15,4 +15,5 @@ class QueryRouterParams {
 
   static const String urlLoad = 'urlLoad';
   static const String title = 'title';
+  static const String remainTimes = 'remainTimes';
 }

@@ -1,20 +1,23 @@
 import 'dart:async';
-import 'dart:developer';
+import 'dart:developer' show log;
 import 'dart:math' show min;
 
-import 'package:b2c_app_htv_phone_flutter/repositorys/controller/app_controller.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/controller/popup_controller.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/app_assets.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/routes.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/enum/enum_popup_success_game.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
-import 'package:b2c_app_htv_phone_flutter/state_management/splash_state/splash_bloc.dart';
-import 'package:b2c_app_htv_phone_flutter/state_management/splash_state/splash_event.dart';
-import 'package:b2c_app_htv_phone_flutter/state_management/splash_state/splash_state.dart';
-import 'package:b2c_app_htv_phone_flutter/widget/seek_bar/seek_bar_wiget.dart';
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/routes.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
+import 'package:b2c_mytv_gamification_flutter/state_management/splash_state/splash_bloc.dart';
+import 'package:b2c_mytv_gamification_flutter/state_management/splash_state/splash_event.dart';
+import 'package:b2c_mytv_gamification_flutter/state_management/splash_state/splash_state.dart';
+import 'package:b2c_mytv_gamification_flutter/widget/background_screen/background_screen.dart';
+import 'package:b2c_mytv_gamification_flutter/widget/seek_bar/seek_bar_wiget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,30 +32,45 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with AutomaticKeepAliveClientMixin {
   Timer? _timer;
+  final DataStorage _dataStorage = GetIt.instance.get<DataStorage>();
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppController.exitActionBar();
-      _timer = Timer.periodic(Duration(milliseconds: 100), (timer) {
+
+      int tickUnit = 100;
+      double maxTime = (tickUnit * 15) / 10;
+      AppLocalizations localizations = AppLocalizations.of(context)!;
+
+      bool isLoadedData = false;
+      _timer = Timer.periodic(Duration(milliseconds: tickUnit), (timer) {
         SplashState state = context.read<SplashBloc>().state;
         Duration currentPosition = state.currentPosition;
-        if (currentPosition >= Duration(seconds: 100)) {
-          timer.cancel();
 
-          bool isGoToHome = state.isGoToHome == true;
-          if (isGoToHome) {
-            context.go(Routes.homeScreen);
-          }
-          return;
+        log("----SplashScreen: currentPosition: $currentPosition");
+        if (timer.tick >= maxTime) {
+          PopupController.showPopupMessage(
+              context, localizations.validate_error_api);
+          return _timer?.cancel();
         }
+        if (currentPosition >= Duration(seconds: 100)) {
+          log("----SplashScreen: context.go(Routes.homeScreen)");
+          context.go(Routes.homeScreen);
+          return timer.cancel();
+        }
+
+        if(_dataStorage.isActive() && !isLoadedData) {
+          context.read<SplashBloc>().add(FetchInitData());
+          isLoadedData = true;
+        }
+
         context
             .read<SplashBloc>()
             .add(IncreaseCurrentPosition(Duration(seconds: 1)));
       });
 
-      context.read<SplashBloc>().add(FetchInitData());
     });
   }
 
@@ -69,26 +87,20 @@ class _SplashScreenState extends State<SplashScreen>
     double width = MediaQuery.of(context).size.width;
     double size = width * 0.3;
     double paddingHorizontalSeekbar = width * 0.13;
-    log("----build");
 
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<SplashBloc, SplashState>(
-          listenWhen: (previous, current) => current.isGoToHome != previous.isGoToHome,
-            listener: (BuildContext blocContext, SplashState state) {
-          log("----BlocListener: $state");
-        })
-      ],
-      child: Scaffold(
-        body: Container(
+    return Scaffold(
+      body: BackgroundScreen(
+        child: Container(
           width: double.infinity,
           height: double.infinity,
           alignment: Alignment.center,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Image.asset(AppAssets.imgBackground),
-              BlocSelector<SplashBloc, SplashState, Duration>(
+          child: BlocListener<SplashBloc, SplashState>(
+              listener: (BuildContext context, SplashState state) {
+                if (state.isErrorApi == true) {
+                  _timer?.cancel();
+                }
+              },
+              child: BlocSelector<SplashBloc, SplashState, Duration>(
                 selector: (state) => state.currentPosition,
                 builder: (BuildContext blocContext, currentPosition) {
                   Duration max = Duration(seconds: 100);
@@ -115,9 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
                     ],
                   );
                 },
-              )
-            ],
-          ),
+              )),
         ),
       ),
     );

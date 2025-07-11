@@ -1,3 +1,4 @@
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_reward.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../helper/convert_model_helper.dart';
@@ -20,8 +21,30 @@ abstract class CtkmPresentMap with _$CtkmPresentMap {
     @JsonKey(name: "numAllowDay") required int? numAllowDay,
     @JsonKey(name: "issuedNumTotal") required int? issuedNumTotal,
     @JsonKey(name: "numAllowRemain") required int? numAllowRemain,
+    @JsonKey(name: "isSpecialItem", fromJson: stringConverter) required String? isSpecialItem,
   }) = _CtkmPresentMap;
 
   factory CtkmPresentMap.fromJson(Map<String, dynamic> json) =>
       _$CtkmPresentMapFromJson(json);
+}
+
+extension CtkmPresentMapExtension on CtkmPresentMap {
+
+  bool isSpecial() {
+    return isSpecialItem == "1";
+  }
+
+  EnumTypeReward getRewardType() {
+    if (presentCode == EnumTypeReward.artifact.value) {
+      return EnumTypeReward.artifact;
+    } else if (presentCode == EnumTypeReward.eVoucher.value) {
+      return EnumTypeReward.eVoucher;
+    } else if (presentCode == EnumTypeReward.turn.value) {
+      return EnumTypeReward.turn;
+    } else if (presentCode == EnumTypeReward.topUp.value) {
+      return EnumTypeReward.topUp;
+    } else {
+      return EnumTypeReward.wish;
+    }
+  }
 }

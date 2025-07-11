@@ -1,14 +1,16 @@
-import 'package:b2c_app_htv_phone_flutter/l10n/generated/app_localizations.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/app_assets.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/routes.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/routes.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class FooterNavigationWidget extends StatelessWidget {
-  const FooterNavigationWidget({super.key});
+  const FooterNavigationWidget({super.key, required this.remainTimes});
+
+  final int remainTimes;
 
   @override
   Widget build(BuildContext context) {
@@ -27,22 +29,28 @@ class FooterNavigationWidget extends StatelessWidget {
         ),
       ),
       width: double.infinity,
-      height: 0.15.sh,
       alignment: Alignment.center,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _featureItemWidget(
-              AppAssets.icAddPlayTurn, localizations.add_play_turn, () {
-            context.push(Routes.addPlayTurnScreen);
-          }),
-          _featureItemWidget(AppAssets.icRules, localizations.rules, () {
-            context.push(Routes.rulesScreen);
-          }),
-          _featureItemWidget(AppAssets.icBonus, localizations.my_of, () {
-            context.push(Routes.myBonusScreen);
-          })
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 0.07.sw, vertical: 0.02.sh),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _featureItemWidget(
+                AppAssets.icAddPlayTurn, localizations.add_play_turn, () {
+              context.push(Routes.addPlayTurnScreen);
+            }),
+            _featureItemWidget(AppAssets.icRules, localizations.rules, () {
+              context.push(Uri(path: Routes.rulesScreen, queryParameters: {
+                QueryRouterParams.remainTimes: remainTimes.toString()
+              }).toString());
+            }),
+            _featureItemWidget(AppAssets.icBonus, localizations.my_of, () {
+              context.push(Uri(path: Routes.myBonusScreen, queryParameters: {
+                QueryRouterParams.remainTimes: remainTimes.toString()
+              }).toString());
+            })
+          ],
+        ),
       ),
     );
   }

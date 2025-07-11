@@ -1,4 +1,4 @@
-name: b2c_app_htv_phone_flutter
+name: b2c_mytv_gamification_flutter
 description: A new Flutter project.
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
-      sdk: flutter
+    sdk: flutter
   intl: any
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -69,10 +69,11 @@ dependencies:
   webview_flutter: ^4.13.0
   tuple: ^2.0.2
   share_plus: ^11.0.0
-  screen_brightness: ^2.1.5
-  volume_controller: ^3.4.0
   marquee: ^2.3.0
   infinite_scroll_pagination: ^5.1.0
+  google_fonts: ^6.2.1
+#  flutter_fortune_wheel: ^1.3.2
+
 dev_dependencies:
 
   flutter_test:
@@ -104,7 +105,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
      - assets/images/anim/ic_loading_animation.json
-     - assets/images/background.jpg
+     - assets/images/img_background.jpg
      - assets/images/img_error_horizontal_default.png
      - assets/images/img_error_vertical_default.png
      - assets/images/ic_wheel.png
@@ -116,9 +117,27 @@ flutter:
      - assets/images/ic_header_popup.png
      - assets/images/img_header_star_popup.png
      - assets/images/img_polygon_popup.png
+     - assets/images/img_background_game_2.png
+     - assets/images/ic_turn_logo.png
+     - assets/images/ic_background_turn.png
+     - assets/images/img_background_below_footer_home.png
+     - assets/images/imgBackgroundAboveFooter.png
+     - assets/images/ic_button_wheel.png
+     - assets/images/ic_smile.png
+     - assets/images/img_header_detail_artifact.png
+     - assets/images/ic_empty.png
+     - assets/images/ic_movie_mission.png
+     - assets/images/ic_evaluate_mission.png
+     - assets/images/ic_television_mission.png
+     - assets/images/ic_buy_package_mission.png
 
      - assets/env/.env
      - assets/env/pro.env
+
+     - assets/sample/mini_game.json
+     - assets/sample/mission.json
+     - assets/sample/history.json
+     - assets/sample/spin_wheel.json
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
@@ -143,3 +162,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+#  module:
+#    androidX: true
+#    androidPackage: b2c.myv.gamification
+#    iosBundleIdentifier: b2c.myv.gamification

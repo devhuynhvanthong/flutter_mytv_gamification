@@ -1,14 +1,5 @@
-enum QueryNativeView {
-  channelPlayerView("channel_video_view"),
-  vodPlayerView("vod_video_view");
-
-  final String value;
-  const QueryNativeView(this.value);
-}
-
 enum QueryNativeAction {
-  channelPlay("channel_play"),
-  vodPlay("vod_play");
+  appChannel("gamification_channel");
 
   final String value;
   const QueryNativeAction(this.value);
@@ -18,22 +9,16 @@ class QueryNativeEventType {
 
   QueryNativeEventType._privateConstructor();
 
-  static const String initPlayer = "init_player";
-  static const String initPlayers = "init_players";
-  static const String videoUrls = "video_urls";
-  static const String clearMediaList = "is_clear_media_list";
-  static const String play = "play";
-  static const String seekTo = "seek_to";
-  static const String seekPrevious = "seek_previous";
-  static const String seekNext = "seek_next";
-  static const String pause = "pause";
-  static const String destroy = "destroy";
-  static const String stop = "stop";
-  static const String action = "action";
-  static const String pipMode = "pip";
-  static const String videoUrl = "video_url";
-  static const String playingStatus = "playing_status";
-  static const String getDuration = "get_duration";
-  static const String getCurrentPosition = "get_current_position";
-  static const String setSpeedPlayer = "set_speed_player";
+  static const String initData = "initData";
+  static const String updateAppAuthed = "authed_app";
+  static const String updateGameAuthed = "authed_game";
+  static const String missionTelevision = "mission_television";
+  static const String missionMovie = "mission_movie";
+  static const String missionPackage = "mission_buy_package";
+  static const String missionEvaluate = "mission_evaluate";
+  static const String missionEvaluateSuccess = "mission_evaluate_success";
+  static const String closeGame = "close_game";
+
+  static const String userHashCode = "user_hash_code";
+  static const String tokenGame = "token_game";
 }

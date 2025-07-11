@@ -1,8 +1,8 @@
-import 'package:b2c_app_htv_phone_flutter/l10n/generated/app_localizations.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/controller/popup_controller.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/api_result_code.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/base_response/base_response.dart';
-import 'package:b2c_app_htv_phone_flutter/router/router_config.dart';
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/api_result_code.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/base_response/base_response.dart';
+import 'package:b2c_mytv_gamification_flutter/router/router_config.dart';
 import 'package:flutter/cupertino.dart';
 
 abstract class HandleResponseApi {
@@ -31,6 +31,7 @@ abstract class HandleResponseApi {
   void handleResponse<T>(BaseResponse response,
       {required bool isShowError,
       required VoidCallback onSuccess,
+      required VoidCallback? onFailed,
       required VoidCallback onFinally,
       required VoidCallback onRetry,
       required bool isReAuthenticate}) {
@@ -43,6 +44,9 @@ abstract class HandleResponseApi {
       case ResultCode.errorAuthed21:
       case ResultCode.errorAuthed22:
       case ResultCode.errorAuthed23:
+        _reAuthedApp();
+        break;
+      case ResultCode.errorAuthedGame:
         reAuthenticate(
             onError: () {
               _logout();
@@ -56,6 +60,9 @@ abstract class HandleResponseApi {
       default:
         isShowErrorLocal = true;
     }
+    if(isShowErrorLocal && onFailed != null) {
+      onFailed();
+    }
     onFinally();
 
     if (isShowErrorLocal && isShowError) {
@@ -64,6 +71,8 @@ abstract class HandleResponseApi {
   }
 
   void _logout() {}
+
+  void _reAuthedApp() {}
 
   @protected
   Future<void> reAuthenticate(

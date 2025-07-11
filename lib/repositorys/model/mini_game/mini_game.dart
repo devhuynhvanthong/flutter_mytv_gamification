@@ -1,4 +1,4 @@
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/ctkm_present_map/ctkm_present_map.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/ctkm_present_map/ctkm_present_map.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'mini_game.freezed.dart';

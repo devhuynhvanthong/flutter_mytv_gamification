@@ -1,7 +1,5 @@
 enum EnumDateFormat {
-  channelSchedule("yyyy-MM-dd"),
-  channelScheduleItemDay("MM/dd/yyyy"),
-  channelScheduleItemTime("HH:mm");
+  spinWheel("dd/MM/yyyy HH:mm:ss");
 
   final String value;
   const EnumDateFormat(this.value);

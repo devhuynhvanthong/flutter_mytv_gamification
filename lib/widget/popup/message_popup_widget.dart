@@ -1,5 +1,5 @@
-import 'package:b2c_app_htv_phone_flutter/l10n/generated/app_localizations.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/data/data_store.dart';
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

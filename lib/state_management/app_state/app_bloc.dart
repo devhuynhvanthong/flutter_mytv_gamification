@@ -1,4 +1,4 @@
-import 'package:b2c_app_htv_phone_flutter/state_management/app_state/app_event.dart';
+import 'package:b2c_mytv_gamification_flutter/state_management/app_state/app_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../base/state/base_bloc.dart';

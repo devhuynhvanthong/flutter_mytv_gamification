@@ -1,27 +1,43 @@
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../repositorys/style/app_theme.dart';
-
 class SubmitButton extends StatelessWidget {
   const SubmitButton(
-      this.title, {
-        super.key,
-        required this.onClick,
-        this.backgroundColor,
-      });
+    this.title, {
+    super.key,
+    this.onClick,
+    this.backgroundColor,
+    this.isWrap,
+    this.fontSize,
+  });
 
+  final bool? isWrap;
+  final double? fontSize;
   final String title;
-  final VoidCallback onClick;
+  final VoidCallback? onClick;
   final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
+    BoxDecoration decoration = BoxDecoration(
+      gradient: LinearGradient(
+        colors: [AppColor.buttonGameLeft, AppColor.buttonGameRight],
+      ),
+      border: Border.all(color: AppColor.buttonGameBorder),
+      borderRadius: BorderRadius.circular(50),
+    );
+
+    if (backgroundColor != null) {
+      decoration = BoxDecoration(
+        color: backgroundColor,
+        border: Border.all(color: backgroundColor!),
+        borderRadius: BorderRadius.circular(50),
+      );
+    }
     return SizedBox(
-      height: 40,
-      width: double.infinity,
+      height: 37,
+      width: isWrap == true ? null : double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
@@ -33,22 +49,16 @@ class SubmitButton extends StatelessWidget {
         ),
         onPressed: onClick,
         child: Ink(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppColor.buttonGameLeft, AppColor.buttonGameRight],
-            ),
-            color: AppColor.secondary,
-            border: Border.all(color: AppColor.buttonGameBorder),
-            borderRadius: BorderRadius.circular(50),
-          ),
+          decoration: decoration,
           child: Container(
             alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 13),
             child: Text(
               title,
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
-                fontSize: 16.sp,
+                fontSize: fontSize ?? 16.sp,
                 letterSpacing: 0.5,
               ),
             ),

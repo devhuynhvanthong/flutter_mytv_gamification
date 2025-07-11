@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -80,9 +82,10 @@ class _ImageNetworkState extends State<ImageNetwork>
       ),
       child: ClipRRect(
         borderRadius: widget.radius ?? BorderRadius.zero,
-        child: Image.network(url,
+        child: Image.network(Uri.encodeFull(url),
             fit: widget.fit, width: double.infinity, height: double.infinity,
             errorBuilder: (context, error, stackTrace) {
+          log("---Error ImageNetwork: $url \n${error.toString()}");
           if (widget.direction == Axis.horizontal) {
             return Image.asset(AppAssets.imgErrorHorizontalDefault,
                 width: double.infinity,

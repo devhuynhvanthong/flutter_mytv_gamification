@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/style/app_color.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 
 class WebViewScreen extends StatefulWidget {
   final String url;

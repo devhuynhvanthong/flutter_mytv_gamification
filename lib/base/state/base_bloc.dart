@@ -1,4 +1,4 @@
-import 'package:b2c_app_htv_phone_flutter/repositorys/controller/app_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -21,7 +21,7 @@ abstract class BaseBloc<Event extends BaseEvent, State extends BaseState>
       isReAuthenticate = true,
       required T Function(Object?) fromJsonT,
       required Function(T? response) onSuccess,
-      bool isShowLoading = true,
+      bool isShowLoading = false,
       Function()? onFailed,
       Function()? onFinally,
       Function(Exception error)? onError,

@@ -8,8 +8,8 @@ part 'authed.g.dart';
 @freezed
 abstract class Authed with _$Authed {
   const factory Authed({
-    @JsonKey(name: "userHashCode", fromJson: stringConverter) required String userHashCode,
-    @JsonKey(name: "tokenGame", fromJson: stringConverter) required String tokenGame,
+    @JsonKey(name: "userHashCode", fromJson: stringConverter) String? userHashCode,
+    @JsonKey(name: "tokenGame", fromJson: stringConverter) String? tokenGame,
   }) = _Authed;
 
   factory Authed.fromJson(Map<String, dynamic> json) =>

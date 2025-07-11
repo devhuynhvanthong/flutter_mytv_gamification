@@ -1,134 +1,56 @@
 package vn.htv.mobileb2c
 
-import android.app.PictureInPictureParams
-import android.content.res.Configuration
-import android.os.Build
-import android.util.Log
-import android.util.Rational
-import androidx.annotation.RequiresApi
-import androidx.lifecycle.lifecycleScope
-import androidx.media3.exoplayer.ExoPlayer
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import vn.htv.mobileb2c.core.player.PlayerControllerImpl
-import vn.htv.mobileb2c.core.plugin_connect.PluginConnectFlutter
-import vn.htv.mobileb2c.core.plugin_connect.PluginConnectImpl
-import vn.htv.mobileb2c.plugin_view.channel_view.ChannelVideoViewPluginFlutter
-import vn.htv.mobileb2c.plugin_view.vod_view.VodVideoViewPluginFlutter
 import vn.htv.mobileb2c.repository.data.CommendAction
 import vn.htv.mobileb2c.repository.data.EventType
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : FlutterActivity() {
 
-    private lateinit var exoChannelPlayer: ExoPlayer
-    private lateinit var exoVodlPlayer: ExoPlayer
-
-    private lateinit var pluginConnect: PluginConnectFlutter
-
     private lateinit var methodChannel: MethodChannel
-    private lateinit var methodVod: MethodChannel
 
-    override fun onUserLeaveHint() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            try {
-                if (exoChannelPlayer.isPlaying || exoVodlPlayer.isPlaying) {
-                    enterPictureInPictureMode(updatePictureInPictureParams())
-                }
-            } catch (e: Throwable) {
-                Log.e("AAAAAAAAA", "onUserLeaveHint: $e")
-            }
-        }
-        super.onUserLeaveHint()
-    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    override fun onPictureInPictureModeChanged(
-        isInPictureInPictureMode: Boolean,
-        newConfig: Configuration?
-    ) {
-        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
-        Log.d("AAAAAAAAA", "isInPictureInPictureMode: $isInPictureInPictureMode")
-        try {
-            val agm = mapOf(EventType.PIP.value to isInPictureInPictureMode)
-            methodChannel.invokeMethod(EventType.PIP.value, agm)
-            methodVod.invokeMethod(EventType.PIP.value, agm)
-        } catch (_: Throwable) {
-        }
-    }
-
-    private fun onInitData() {
-        Log.d("AAAAAAAAAAAA", "onInitData")
-        exoChannelPlayer = ExoPlayer.Builder(this).build()
-        exoVodlPlayer = ExoPlayer.Builder(this).build()
-
-        pluginConnect = PluginConnectImpl(
-            channelPlayerController = PlayerControllerImpl(exoChannelPlayer),
-            vodPlayerController = PlayerControllerImpl(exoVodlPlayer)
-        )
+        pushInitData()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-
-        onInitData()
-
-        pluginChannelMethod(flutterEngine)
-        pluginVodMethod(flutterEngine)
-
-        addPluginView(flutterEngine)
-    }
-
-    private fun pluginChannelMethod(engine: FlutterEngine) {
         methodChannel = MethodChannel(
-            engine.dartExecutor.binaryMessenger,
-            CommendAction.CHANNEL_PLAY.value
+            flutterEngine.dartExecutor.binaryMessenger,
+            CommendAction.GAMIFICATION.value
         )
         methodChannel.setMethodCallHandler { call, _ ->
-            pluginConnect.pushCommand(call.method, CommendAction.CHANNEL_PLAY.value, call)
+            when(call.method) {
+                EventType.CLOSE_GAME.value -> {
+                    finish()
+                }
+            }
         }
+
     }
 
-    private fun pluginVodMethod(engine: FlutterEngine) {
-        methodVod = MethodChannel(
-            engine.dartExecutor.binaryMessenger,
-            CommendAction.VOD_PLAY.value
-        )
-        methodVod.setMethodCallHandler { call, _ ->
-            Log.d("AAAAAAAAAAAA", "call.method: ${engine.plugins.has(VodVideoViewPluginFlutter::class.java)}")
-            pluginConnect.pushCommand(call.method, CommendAction.VOD_PLAY.value, call)
-        }
+    fun getCurrentFormattedTime(): String {
+        val sdf = SimpleDateFormat("HH:mm:ss dd/MM/yyyy", Locale.getDefault())
+        return sdf.format(Date())
     }
 
-    private fun addPluginView(flutterEngine: FlutterEngine) {
-        addChannelPluginView(flutterEngine)
-        addVodPluginView(flutterEngine)
-    }
+    fun pushInitData() {
+        val params = HashMap<String, String>()
+        params.put("deviceId", "5887058")
+        params.put("memberId", "41372339")
+        params.put("profileId", "293500916")
+        params.put("manufacturerId", "424343372a17e860")
+        params.put("env", "staging")
+        params.put("serverTime", getCurrentFormattedTime())
+        params.put("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjowLCJpcCI6IjExNS43Ny4yMzAuMTQ1IiwibWFudWZhY3R1cmVyX2lkIjoiNDI0MzQzMzcyYTE3ZTg2MCIsImV4cGlyZSI6MTc1MjM3OTM3MywiYm9keSI6Ik1VTFRJU0NSRUVOLS1FQ08tLTQxMzcyMzM5LS00MjQzNDMzNzJhMTdlODYwIiwiaWF0IjoxNzUyMjg5MzczfQ.R7pz7Srou9MavRv_9Jd9bavJfYqV2xSyfdqGSXQSJYs")
 
-    private fun addChannelPluginView(flutterEngine: FlutterEngine) {
-        if (!flutterEngine.plugins.has(ChannelVideoViewPluginFlutter::class.java)) {
-            flutterEngine.plugins.add(
-                ChannelVideoViewPluginFlutter(
-                    exoChannelPlayer, methodChannel, lifecycleScope
-                )
-            )
-        }
-    }
-
-    private fun addVodPluginView(flutterEngine: FlutterEngine) {
-        if (!flutterEngine.plugins.has(VodVideoViewPluginFlutter::class.java)) {
-            flutterEngine.plugins.add(VodVideoViewPluginFlutter(
-                exoVodlPlayer, methodVod, lifecycleScope
-            ))
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun updatePictureInPictureParams(): PictureInPictureParams {
-        val aspectRatio = Rational(16, 9)
-        val params = PictureInPictureParams.Builder()
-            .setAspectRatio(aspectRatio)
-            .build()
-        setPictureInPictureParams(params)
-        return params
+        methodChannel.invokeMethod(EventType.INIT_DATA.value, params)
     }
 }

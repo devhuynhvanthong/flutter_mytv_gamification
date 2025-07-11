@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:b2c_app_htv_phone_flutter/ext/app_ext.dart';
+import 'package:b2c_mytv_gamification_flutter/ext/app_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 

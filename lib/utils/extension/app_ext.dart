@@ -1,5 +1,5 @@
-import 'package:b2c_app_htv_phone_flutter/l10n/generated/app_localizations.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/enum/enum_format.dart';
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_format.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:b2c_app_htv_phone_flutter/utils/extension/app_ext.dart';
+import 'package:b2c_mytv_gamification_flutter/utils/extension/app_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

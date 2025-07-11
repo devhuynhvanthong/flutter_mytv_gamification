@@ -24,4 +24,27 @@ class AppColor {
 
   static const Color popupSuccessTop = Color(0xFFFDF8D6);
   static const Color popupSuccessBottom = Color(0xFFFCF7B4);
+
+  static const Color luckyWheelTop = Color(0xFFFFE190);
+  static const Color luckyWheelTop1 = Color(0xFFFFBA65);
+  static const Color luckyWheelTop2 = Color(0xFFFF9C43);
+  static const Color luckyWheelBottom = Color(0xFFFF6507);
+  static const Color luckyWheelBottom1 = Color(0xFFFF7316);
+  static const Color luckyWheelBottom2 = Color(0xFFFF680B);
+  static const Color luckyWheelItem1 = Color(0xFFFBE3A9);
+  static const Color luckyWheelItem2 = Color(0xFFFFF3D6);
+  static const Color luckyWheelItemSpecial = Color(0xFFDF2418);
+  static const Color backgroundMissionItem = Color(0xFFFFFEEB);
+  static const Color textTurnMission = Color(0xFFF99300);
+  static const Color onTextTurnMission = Color(0xFFFFE5C5);
+  static const Color onTextTurnDoneMission = Color(0xFFFFDBD2);
+  static const Color onProcessMax = Color(0xFFFFEDD7);
+  static const Color onProcessComplete = Color(0xFFFFA941);
+  static const Color textButtonEmpty = Color(0xFFB70D00);
+  static const Color onTextButtonEmpty = Color(0xFFFFEAD0);
+  static const Color textViewDetailBonus = Color(0xFFFF2412);
+  static const Color backGroundWebViewTop = Color(0xFFC81F10);
+  static const Color backGroundWebViewBetween = Color(0xFFCD381F);
+  static const Color backGroundWebViewBottom = Color(0xFFD55832);
+
 }

@@ -18,5 +18,36 @@
   "validate_congratulations_received": "Chúc mừng bạn đã nhận được",
   "play_turn": "lượt quay",
   "description_first_play_turn": "Truy cập mỗi ngày để nhận lượt quay miễn phí bạn nhé!",
-  "play_now": "Quay ngay"
+  "play_now": "Quay ngay",
+  "count_turn": "{count} lượt",
+  "@count_turn": {
+    "description": "Số lượt quay",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "good_luck": "May mắn lần sau",
+  "view_detail": "Xem chi tiết",
+  "detail": "Chi tiết",
+  "validate_wheel_empty": "Chưa có quà!",
+  "validate_wheel_description_empty": "Danh sách quà tặng đang được cập nhật",
+  "mission_top_title": "Cách nhận lượt quay",
+  "mission_top_description": "Để có thêm lượt quay, khách hàng thực hiện các nhiệm vụ dưới đây!",
+  "my_mission": "Nhiệm vụ của tôi",
+  "perform": "Thực hiện",
+  "done": "Hoàn thành",
+  "back_tomorrow": "*Hãy trở lại vào ngày mai nhé!",
+  "bonus": "Quà",
+  "history": "Lịch sử",
+  "text_button_empty_history": "Thêm lượt quay",
+  "text_title_empty_history": "Chưa nhận thêm lượt quay!",
+  "text_subtitle_empty_history": "Nhanh tay tham gia nhiệm vụ để nhận thêm lượt quay và săn quà hấp dẫn.",
+  "text_button_empty_bonus": "Quay thêm",
+  "text_title_empty_bonus": "Chưa có quà!",
+  "text_subtitle_empty_bonus": "Quay ngay để rinh về những\nphần quà siêu hấp dẫn.",
+  "title_rules": "THỂ LỆ CHƯƠNG TRÌNH",
+  "turn_ends": "Hết lượt quay",
+  "turn_ends_description": "Hãy làm các nhiệm vụ để nhận thêm lượt quay bạn nhé!"
 }

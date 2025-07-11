@@ -1,5 +1,5 @@
-import 'package:b2c_app_htv_phone_flutter/base/base_secure_store.dart';
-import 'package:b2c_app_htv_phone_flutter/repositorys/model/authed/authed.dart';
+import 'package:b2c_mytv_gamification_flutter/base/base_secure_store.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/model/authed/authed.dart';
 import 'package:injectable/injectable.dart';
 
 @Singleton()
@@ -18,5 +18,13 @@ class SessionManager {
 
   void setAccessToken(String value) {
     _accessToken = value;
+  }
+
+  bool isActive() {
+    try {
+      return authed != null && _accessToken.isNotEmpty;
+    } catch (e) {
+      return false;
+    }
   }
 }
