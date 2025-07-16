@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'dart:math' hide log;
 import 'dart:ui' as ui;
 
-import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
@@ -44,13 +43,15 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
   final ValueNotifier<double> _angle = ValueNotifier(0);
   final _dataStorage = GetIt.instance.get<DataStorage>();
   late final List<ui.Image> _prizeImages = _dataStorage.prizeImages ?? [];
+  static const int _indexDefault = -1;
+  static const  int _indexError = -2;
 
-  double get rateItem => 2 * pi / widget.rewards.length;
+  double get _rateItem => 2 * pi / widget.rewards.length;
 
-  double get errorRate => rateItem / 2.5;
+  double get _errorRate => _rateItem / 2.5;
 
-  double get fistRotate => (pi / 2);
-  final double speedDefault = 0.23;
+  double get _fistRotate => (pi / 2);
+  final double _speedDefault = 0.23;
 
   bool _isResultReceived = false;
   int _targetIndex = -1;
@@ -60,19 +61,28 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
   void showPopupSuccessGame() {
     EnumPopupSuccessGame type = EnumPopupSuccessGame.wishYouLuck;
 
-    final itemSelected = widget.rewards[_targetIndex];
-    if (itemSelected.getRewardType() != EnumTypeReward.wish) {
-      type = EnumPopupSuccessGame.artifact;
+    if (_targetIndex >= 0) {
+      final itemSelected = widget.rewards[_targetIndex];
+      if (itemSelected.getRewardType() != EnumTypeReward.wish &&
+          _spinWheelResult != null) {
+        type = EnumPopupSuccessGame.artifact;
+      }
     }
 
     PopupController.showPopupSuccessGame(
         type: type,
         spinWheelResult: _spinWheelResult,
         onDismiss: () {
-          _targetIndex = -1;
-          _spinWheelResult = null;
-          widget.onSuccess();
+          _successSpinWheel();
         });
+  }
+
+  void _successSpinWheel([int target = _indexDefault]) {
+    _targetIndex = target;
+    _spinWheelResult = null;
+    Future.delayed(const Duration(milliseconds: 200), () {
+      widget.onSuccess();
+    });
   }
 
   @override
@@ -92,34 +102,30 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) {
           _isResultReceived = false;
-          double angleResult = _targetIndex * rateItem;
+          double angleResult = _targetIndex * _rateItem;
           _angle.value = -angleResult;
-          Future.delayed(const Duration(milliseconds: 200), () {
-            if(_spinWheelResult != null) {
+          if (_targetIndex >= -1) {
+            Future.delayed(const Duration(milliseconds: 200), () {
               showPopupSuccessGame();
-            }
-          });
+            });
+          }
         }
       });
   }
-
-  // void _spinWheel() {
-  //   final angleSelected = rateItem * _targetIndex;
-  //   final randomAngle = 13 * 2 * pi + (_targetIndex * 2 * pi);
-  //   final targetAngle = randomAngle - angleSelected;
-  //
-  //   _animation = Tween<double>(begin: 0, end: targetAngle)
-  //       .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-  //
-  //   _controller.reset();
-  //   _controller.forward();
-  // }
 
   @override
   void dispose() {
     _spinningTimer?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _stopSpinning() {
+    _spinningTimer?.cancel();
+    _controller.reset();
+    _angle.value = 0;
+    _isResultReceived = false;
+    _successSpinWheel(_indexError);
   }
 
   void _startSpinningAndCallApi() {
@@ -130,7 +136,7 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
       if (_targetIndex >= 0) {
         return;
       }
-      _angle.value += speedDefault;
+      _angle.value += _speedDefault;
     });
     widget.onStartSpinWheel();
   }
@@ -152,39 +158,51 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
     _controller.forward();
   }
 
+  void _pushStopSpinning(int index) {
+    _isResultReceived = true;
+    _targetIndex = index;
+    _stopSpinningAndSlowDown();
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
 
-    return BlocListener<HomeBloc, HomeState>(
-      listenWhen: (previous, current) =>
-          previous.spinWheelResult != current.spinWheelResult ||
-          previous.isStopSpinWheel != current.isStopSpinWheel,
-      listener: (BuildContext context, state) {
-        log("------selectedIndexBlocListener: ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
-        if (state.isStopSpinWheel == true) {
-          _targetIndex = 0;
-          _spinWheelResult = null;
-          return _stopSpinningAndSlowDown();
-        }
-        SpinWheelResult? spinWheelResult = state.spinWheelResult;
-        if (spinWheelResult == null) {
-          return;
-        }
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<HomeBloc, HomeState>(
+            listenWhen: (previous, current) =>
+                previous.spinWheelResult != current.spinWheelResult,
+            listener: (BuildContext context, state) {
+          log("------selectedIndexBlocListener: spinWheelResult | ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
+          SpinWheelResult? spinWheelResult = state.spinWheelResult;
+          if (spinWheelResult == null || _isResultReceived) {
+            return;
+          }
 
-        final indexBonus = widget.rewards.indexWhere((element) =>
-            element.name.trim().toLowerCase() ==
-            spinWheelResult.name?.trim().toLowerCase());
-        if (indexBonus >= 0 && !_isResultReceived) {
-          _isResultReceived = true;
-          _targetIndex = indexBonus;
-          _spinWheelResult = spinWheelResult;
-          _stopSpinningAndSlowDown();
-        } else {
-          _targetIndex = 0;
-          _stopSpinningAndSlowDown();
-        }
-      },
+          final nameRewardReceived = spinWheelResult.name?.trim().toLowerCase();
+
+          final indexBonus = widget.rewards.indexWhere((element) =>
+              element.name.trim().toLowerCase() == nameRewardReceived);
+
+          if (indexBonus >= 0) {
+            _spinWheelResult = spinWheelResult;
+            _pushStopSpinning(indexBonus);
+          } else {
+            _pushStopSpinning(indexBonus);
+          }
+        }),
+        BlocListener<HomeBloc, HomeState>(
+            listenWhen: (previous, current) =>
+                previous.isStopSpinWheel != current.isStopSpinWheel,
+            listener: (BuildContext context, state) {
+          log("------selectedIndexBlocListener: ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
+          if (state.isStopSpinWheel == true) {
+            _spinWheelResult = null;
+            _stopSpinning();
+          }
+        }),
+      ],
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           final sizeBody = constraints.maxHeight;
@@ -229,7 +247,7 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
                         valueListenable: _angle,
                         builder: (_, angle, __) {
                           return Transform.rotate(
-                            angle: angle - (fistRotate + errorRate),
+                            angle: angle - (_fistRotate + _errorRate),
                             child: CustomPaint(
                               size: Size(sizeWheel, sizeWheel),
                               painter: WheelPainter(
@@ -242,9 +260,15 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
                     InkWell(
                       onTap: () {
                         if (!_animation.isAnimating) {
-                          int remainTimes = context.read<HomeBloc>().state.miniGame?.remainTimes ?? 0;
+                          int remainTimes = context
+                                  .read<HomeBloc>()
+                                  .state
+                                  .miniGame
+                                  ?.remainTimes ??
+                              0;
                           if (remainTimes <= 0) {
-                            PopupController.showPopupSuccessGame(type: EnumPopupSuccessGame.turnEnds);
+                            PopupController.showPopupSuccessGame(
+                                type: EnumPopupSuccessGame.turnEnds);
                             return;
                           }
                           _startSpinningAndCallApi();

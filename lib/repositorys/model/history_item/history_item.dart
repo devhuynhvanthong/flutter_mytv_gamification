@@ -20,6 +20,7 @@ abstract class HistoryItem with _$HistoryItem {
     @JsonKey(name: "expireDate", fromJson: stringConverter) String? expireDate,
     @JsonKey(name: "transactionId", fromJson: stringConverter) String? transactionId,
     @JsonKey(name: "partnerGiftId", fromJson: stringConverter) String? partnerGiftId,
+    @JsonKey(name: "desciption", fromJson: stringConverter) String? desciption,
   }) = _HistoryItem;
 
   factory HistoryItem.fromJson(Map<String, dynamic> json) =>
@@ -36,6 +37,16 @@ extension HistoryItemExtension on HistoryItem {
       result = EnumTypeHistoryItem.artifact;
     }
     return result;
+  }
+
+  String getName() {
+    String? result;
+    if(getType() == EnumTypeHistoryItem.artifact) {
+      result = name;
+    } else {
+      result = desciption;
+    }
+    return result ?? "";
   }
 
   String getImage() {

@@ -10,6 +10,15 @@ class HomeState extends BaseState {
 
   HomeState({this.miniGame, this.spinWheelResult, this.isStopSpinWheel});
 
+  HomeState restartSpinWheel(
+      {required SpinWheelResult? spinWheelResult,
+      required bool isStopSpinWheel}) {
+    return HomeState(
+        isStopSpinWheel: isStopSpinWheel,
+        spinWheelResult: spinWheelResult,
+        miniGame: miniGame);
+  }
+
   HomeState copyWith(
       {MiniGame? miniGame,
       SpinWheelResult? spinWheelResult,

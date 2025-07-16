@@ -15,6 +15,7 @@ class DataStorage {
   late MiniGame miniGame;
   List<ui.Image>? prizeImages;
   late String serverTime;
+  int wishIndex = -1;
 
   String getRequestId() {
     DateTime time = getServerTime();

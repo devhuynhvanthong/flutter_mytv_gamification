@@ -4,6 +4,8 @@ import 'package:b2c_mytv_gamification_flutter/base/state/base_bloc.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/urls.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_format.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_content.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_reward.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/mini_game/mini_game.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/spin_wheel_result/spin_wheel_result.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,6 +39,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   }
 
   Future<void> _spinWheel(SpinWheel event, Emitter<HomeState> emit) {
+    emit(state.restartSpinWheel(isStopSpinWheel: false, spinWheelResult: null));
     return postRequester(Urls.spinWheel,
         fromJsonT: (obj) =>
             SpinWheelResult.fromJson(obj as Map<String, dynamic>),
@@ -47,27 +50,31 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
         },
         onFailed: () {
           log("------------- onFailed");
-          emit(state.copyWith(isStopSpinWheel: true, spinWheelResult: null));
+          emit(state.restartSpinWheel(isStopSpinWheel: true, spinWheelResult: null));
         },
         onError: (error) {
           log("------------- error: $error");
-          emit(state.copyWith(isStopSpinWheel: true, spinWheelResult: null));
+          emit(state.restartSpinWheel(isStopSpinWheel: true, spinWheelResult: null));
         },
         onSuccess: (response) {
           MiniGame? miniGame = state.miniGame;
           if (miniGame == null) {
+            log("------------- miniGame == null");
             return emit(
-                state.copyWith(isStopSpinWheel: true, spinWheelResult: null));
+                state.restartSpinWheel(isStopSpinWheel: true, spinWheelResult: null));
           }
 
           int remainTimes = (miniGame.remainTimes ?? 1) - 1;
 
           if (response == null) {
+            log("------------- response == null");
             return emit(state.copyWith(
-                isStopSpinWheel: true,
+                isStopSpinWheel: false,
+                spinWheelResult: SpinWheelResult().copyWith(code: EnumTypeReward.wish.value),
                 miniGame: miniGame.copyWith(remainTimes: remainTimes)));
           }
 
+          log("------------- previousSpinWheelResult: ${state.spinWheelResult}");
           emit(state.copyWith(
               isStopSpinWheel: false,
               spinWheelResult: response,

@@ -8,6 +8,7 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_contro
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/urls.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_reward.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/authed/authed.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/ctkm_present_map/ctkm_present_map.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/mini_game/mini_game.dart';
@@ -113,8 +114,15 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
   Future<void> _loadImages(List<CtkmPresentMap> listRewards) async {
     List<ui.Image> images = [];
+    int index = 0;
     for (var item in listRewards) {
       log("----Load image: icon: ${item.icon}");
+      if (item.getRewardType() == EnumTypeReward.wish &&
+          _dataStorage.wishIndex < 0) {
+        _dataStorage.wishIndex = index;
+      } else {
+        index++;
+      }
       final image = await _loadImageFromUrl(item.icon);
       log("----Load image: image: $image");
       images.add(image);

@@ -101,7 +101,7 @@ class _TabBonusState extends State<TabBonus>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(item.name ?? '',
+                                  Text(item.getName(),
                                       style: TextStyle(
                                           fontSize: 15.sp,
                                           fontWeight: FontWeight.bold)),

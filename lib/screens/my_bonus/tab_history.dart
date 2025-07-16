@@ -106,7 +106,7 @@ class _TabHistoryState extends State<TabHistory>
               child: Padding(
                 padding: const EdgeInsets.all(15),
                 child: Row(
-                    spacing: 5,
+                    spacing: 6,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ImageNetwork(item.getImage(),
@@ -119,7 +119,7 @@ class _TabHistoryState extends State<TabHistory>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(item.name ?? '',
+                              Text(item.getName(),
                                   style: TextStyle(
                                       fontSize: 15.sp,
                                       fontWeight: FontWeight.bold)),
