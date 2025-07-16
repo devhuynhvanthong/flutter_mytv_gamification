@@ -3,13 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ButtonEmptyWidget extends StatelessWidget {
-  const ButtonEmptyWidget({super.key, required this.onTap, required this.text});
+  const ButtonEmptyWidget(
+      {super.key, required this.onTap, required this.text, this.isFullWidth});
+
   final VoidCallback onTap;
   final String text;
+  final bool? isFullWidth;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      alignment: Alignment.center,
+      width: isFullWidth == true ? double.infinity : null,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(50),
         color: AppColor.onTextButtonEmpty,
@@ -19,6 +24,7 @@ class ButtonEmptyWidget extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Text(text,
+              textAlign: TextAlign.center,
               style: TextStyle(
                   color: AppColor.textButtonEmpty,
                   fontWeight: FontWeight.w700,
@@ -27,5 +33,4 @@ class ButtonEmptyWidget extends StatelessWidget {
       ),
     );
   }
-
 }

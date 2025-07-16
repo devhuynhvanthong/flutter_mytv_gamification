@@ -49,5 +49,28 @@
   "text_subtitle_empty_bonus": "Quay ngay để rinh về những\nphần quà siêu hấp dẫn.",
   "title_rules": "THỂ LỆ CHƯƠNG TRÌNH",
   "turn_ends": "Hết lượt quay",
-  "turn_ends_description": "Hãy làm các nhiệm vụ để nhận thêm lượt quay bạn nhé!"
+  "turn_ends_description": "Hãy làm các nhiệm vụ để nhận thêm lượt quay bạn nhé!",
+  "desc_notify_artifact_detail": "Quà tặng của bạn đang được làm thủ tục trao thưởng. MyTV sẽ liên hệ với bạn ngay khi kết thúc chương trình!",
+  "use": "Sử dụng",
+  "shelf_life": "Thời hạn: {time}",
+  "@shelf_life": {
+    "description": "Thời hạn sử dụng voucher",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ticket_number": "Mã số vé",
+  "ticket_code": "Mã Pin vé",
+  "pin_code": "Mã Pin",
+  "copied_to_clipboard": "Sao chép {value} vào clipboard",
+  "@copied_to_clipboard": {
+    "description": "Sao chép voucher",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

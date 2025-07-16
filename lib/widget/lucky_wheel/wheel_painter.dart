@@ -22,7 +22,7 @@ class WheelPainter extends CustomPainter {
     final double anglePerSection = 2 * pi / rewards.length;
 
     for (int i = 0; i < rewards.length; i++) {
-      final startAngle = i * anglePerSection;
+      final startAngle = i * anglePerSection - pi / 2 - (anglePerSection / 2);
       if (rewards[i].isSpecial()) {
         paint.color = AppColor.luckyWheelItemSpecial;
       } else {

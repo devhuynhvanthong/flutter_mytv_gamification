@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:ui';
 
 import 'package:b2c_mytv_gamification_flutter/exception_handler/handle_error_api.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/urls.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/authed/authed.dart';
@@ -21,6 +22,7 @@ class ApiService extends HandleResponseApi {
   final EnvironmentApp _environment = GetIt.instance<EnvironmentApp>();
   final DataStorage _dataStorage = GetIt.instance<DataStorage>();
   final SessionManager _sessionManager = GetIt.instance<SessionManager>();
+  final GameController _gameController = GetIt.instance<GameController>();
 
   Map<String, String?> mParamDefaults() {
     DeviceInfo deviceInfo = _dataStorage.deviceInfo;
@@ -59,8 +61,8 @@ class ApiService extends HandleResponseApi {
   }
 
   Map<String, dynamic> get _mQueryDefaults => {
-        "req_id": _dataStorage.getRequestId(),
-      };
+    "req_id": _dataStorage.getRequestId(),
+  };
 
   Map<String, String> _mHeaderDefault() {
     Map<String, String> map = {
@@ -83,24 +85,24 @@ class ApiService extends HandleResponseApi {
   );
 
   Dio get _dioBaseService => Dio(BaseOptions(
-        queryParameters: _mQueryDefaults,
-        baseUrl: _environment.getBaseUrl(),
-        connectTimeout: const Duration(seconds: 60),
-        receiveTimeout: const Duration(seconds: 60),
-        headers: _mHeaderDefault(),
-      ))
-        ..interceptors.add(_interceptor);
+    queryParameters: _mQueryDefaults,
+    baseUrl: _environment.getBaseUrl(),
+    connectTimeout: const Duration(seconds: 60),
+    receiveTimeout: const Duration(seconds: 60),
+    headers: _mHeaderDefault(),
+  ))
+    ..interceptors.add(_interceptor);
 
   Future<void> postRequester<T>(String path,
       {Map<String, dynamic>? queryParameters,
-      Map<String, dynamic>? data,
-      bool? isReAuthenticate,
-      required T Function(Object?) fromJsonT,
-      required Function(T? response) onSuccess,
-      Function()? onFailed,
-      Function()? onFinally,
-      Function(Exception error)? onError,
-      bool isShowError = true}) async {
+        Map<String, dynamic>? data,
+        bool? isReAuthenticate,
+        required T Function(Object?) fromJsonT,
+        required Function(T? response) onSuccess,
+        Function(BaseResponse<T?>)? onFailed,
+        Function()? onFinally,
+        Function(Exception? error)? onError,
+        bool isShowError = true}) async {
     Dio dio = _dioBaseService;
 
     final String key = DateTime.now().millisecondsSinceEpoch.toString();
@@ -122,13 +124,16 @@ class ApiService extends HandleResponseApi {
       logStart += "\n\n-- Query parameters: ${Uri(queryParameters: queryParametersLocal).query}\n"
           "-- Data: ${Uri(queryParameters: dataLocal).query}";
 
+      _gameController.pushLogDNative(logStart);
       log(logStart);
       Response response = await dio.post(path,
           queryParameters: queryParametersLocal, data: dataLocal);
       final baseResponse = BaseResponse.fromJson(response.data, fromJsonT);
-      log("End Request: $key ========= ${dio.options.baseUrl}$path =========\n\n"
+      String logEnd = "End Request: $key ========= ${dio.options.baseUrl}$path =========\n\n"
           "-- Response Success:\n${jsonEncode(response.data)}\n\n"
-          "========= END POST REQUEST =========");
+          "========= END POST REQUEST =========";
+      _gameController.pushLogDNative(logEnd);
+      log(logEnd);
       handleResponse(baseResponse,
           isShowError: isShowError,
           onFailed: onFailed,
@@ -145,24 +150,29 @@ class ApiService extends HandleResponseApi {
                 isShowError: isShowError);
           },
           isReAuthenticate: isReAuthenticate ?? true, onSuccess: () {
-        onSuccess(baseResponse.data);
-      }, onFinally: () {
-        if (onFinally != null) {
-          onFinally();
-        }
-      });
+            onSuccess(baseResponse.data);
+          }, onFinally: () {
+            if (onFinally != null) {
+              onFinally();
+            }
+          });
     } catch (error) {
-      log("End Request: $key ========= ${dio.options.baseUrl}$path =========\n"
+      String logEndError = "End Request: $key ========= ${dio.options.baseUrl}$path =========\n"
           "-- Error:\n$error\n"
-          "========= END POST REQUEST =========");
+          "========= END POST REQUEST =========";
+      _gameController.pushLogENative(logEndError);
+      log(logEndError);
       if (onFinally != null) {
         onFinally();
       }
       if (isShowError) {
         handleErrorApi();
       }
-      if (error is Exception && onError != null) {
-        onError(error);
+      if (onError != null) {
+        if(error is Exception) {
+          onError(error);
+        }
+        onError(null);
       }
     }
   }
@@ -170,16 +180,16 @@ class ApiService extends HandleResponseApi {
   @override
   Future<void> reAuthenticate(
       {int countReAuthed = 1,
-      required VoidCallback onError,
-      required VoidCallback onRetry}) async {
+        required VoidCallback onError,
+        required VoidCallback onRetry}) async {
     void checkReAuthenticate() {
       if (countReAuthed < 3) {
         Future.delayed(const Duration(microseconds: 150)).then((value) => {
-              reAuthenticate(
-                  countReAuthed: countReAuthed + 1,
-                  onError: onError,
-                  onRetry: onRetry)
-            });
+          reAuthenticate(
+              countReAuthed: countReAuthed + 1,
+              onError: onError,
+              onRetry: onRetry)
+        });
       } else {
         onError();
       }
@@ -203,8 +213,18 @@ class ApiService extends HandleResponseApi {
         onError: (error) {
           checkReAuthenticate();
         },
-        onFailed: () {
+        onFailed: (_) {
           checkReAuthenticate();
         });
+  }
+
+  @override
+  void logout() {
+    _gameController.pushCloseGame();
+  }
+
+  @override
+  void reAuthedApp() {
+    _gameController.pushAppAuthed();
   }
 }

@@ -10,7 +10,6 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_popup_succes
 import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_reward.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/ctkm_present_map/ctkm_present_map.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/spin_wheel_result/spin_wheel_result.dart';
-import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:b2c_mytv_gamification_flutter/state_management/home_state/home_bloc.dart';
 import 'package:b2c_mytv_gamification_flutter/state_management/home_state/home_state.dart';
 import 'package:flutter/material.dart';
@@ -47,10 +46,6 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
   static const  int _indexError = -2;
 
   double get _rateItem => 2 * pi / widget.rewards.length;
-
-  double get _errorRate => _rateItem / 2.5;
-
-  double get _fistRotate => (pi / 2);
   final double _speedDefault = 0.23;
 
   bool _isResultReceived = false;
@@ -203,89 +198,55 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
           }
         }),
       ],
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final sizeBody = constraints.maxHeight;
-          final paddingSize = constraints.maxHeight * 0.045;
-          final paddingSize2 = paddingSize * 0.4;
-          final sizeWheel = sizeBody - paddingSize * 2 - paddingSize2 * 4;
-          return Container(
-            padding: EdgeInsets.all(paddingSize),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  AppColor.luckyWheelTop,
-                  AppColor.luckyWheelTop1,
-                  AppColor.luckyWheelTop2,
-                  AppColor.luckyWheelBottom1,
-                  AppColor.luckyWheelBottom2,
-                  AppColor.luckyWheelBottom
-                ],
-              ),
-            ),
-            child: Container(
-              width: double.infinity,
-              height: double.infinity,
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: AppColor.luckyWheelBottom, width: paddingSize2)),
-              child: Container(
-                width: double.infinity,
-                height: double.infinity,
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.red, width: paddingSize2)),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    ValueListenableBuilder(
-                        valueListenable: _angle,
-                        builder: (_, angle, __) {
-                          return Transform.rotate(
-                            angle: angle - (_fistRotate + _errorRate),
-                            child: CustomPaint(
-                              size: Size(sizeWheel, sizeWheel),
-                              painter: WheelPainter(
-                                  images: _prizeImages,
-                                  selectedIndex: _targetIndex,
-                                  rewards: widget.rewards),
-                            ),
-                          );
-                        }),
-                    InkWell(
-                      onTap: () {
-                        if (!_animation.isAnimating) {
-                          int remainTimes = context
-                                  .read<HomeBloc>()
-                                  .state
-                                  .miniGame
-                                  ?.remainTimes ??
-                              0;
-                          if (remainTimes <= 0) {
-                            PopupController.showPopupSuccessGame(
-                                type: EnumPopupSuccessGame.turnEnds);
-                            return;
-                          }
-                          _startSpinningAndCallApi();
-                        }
-                      },
-                      child: Image.asset(
-                        AppAssets.icButtonWheel,
-                        width: sizeWheel * 0.35,
-                        height: sizeWheel * 0.35,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final sizeBody = min(constraints.maxWidth, constraints.maxHeight);
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                ValueListenableBuilder(
+                    valueListenable: _angle,
+                    builder: (_, angle, __) {
+                      return Transform.rotate(
+                        angle: angle,
+                        child: CustomPaint(
+                          size: Size(sizeBody, sizeBody),
+                          painter: WheelPainter(
+                              images: _prizeImages,
+                              selectedIndex: _targetIndex,
+                              rewards: widget.rewards),
+                        ),
+                      );
+                    }),
+                InkWell(
+                  onTap: () {
+                    if (!_animation.isAnimating) {
+                      int remainTimes = context
+                              .read<HomeBloc>()
+                              .state
+                              .miniGame
+                              ?.remainTimes ??
+                          0;
+                      if (remainTimes <= 0) {
+                        PopupController.showPopupSuccessGame(
+                            type: EnumPopupSuccessGame.turnEnds);
+                        return;
+                      }
+                      _startSpinningAndCallApi();
+                    }
+                  },
+                  child: Image.asset(
+                    AppAssets.icButtonWheel,
+                    width: sizeBody * 0.35,
+                    height: sizeBody * 0.35,
+                  ),
+                )
+              ],
+            );
+          },
+        ),
       ),
     );
   }

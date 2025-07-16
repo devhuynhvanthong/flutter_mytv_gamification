@@ -1,6 +1,8 @@
 import 'package:b2c_mytv_gamification_flutter/common_widget/image/image_network.dart';
 import 'package:b2c_mytv_gamification_flutter/common_widget/loading/loading_widget.dart';
 import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/enum/enum_type_history_item.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/history_item/history_item.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_theme.dart';
@@ -85,6 +87,7 @@ class _TabBonusState extends State<TabBonus>
                         child: AspectRatio(
                             aspectRatio: 1,
                             child: ImageNetwork(item.getImage(),
+                                loadingColor: AppColor.textButtonEmpty,
                                 fit: BoxFit.contain)),
                       ),
                       Expanded(
@@ -116,26 +119,39 @@ class _TabBonusState extends State<TabBonus>
                                   )
                                 ],
                               ),
-                              Center(
-                                child: TextButton(
-                                    onPressed: () {},
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 15, vertical: 6),
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color:
-                                                  AppColor.textViewDetailBonus),
-                                          borderRadius:
-                                              BorderRadius.circular(50)),
-                                      child: Text(localizations.view_detail,
-                                          style: TextStyle(
-                                              color: AppColor.textViewDetailBonus,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14.sp)),
-                                    )),
+                              Visibility(
+                                visible: item.partnerGiftId != null && item.partnerTransactionId != null,
+                                child: Center(
+                                  child: TextButton(
+                                      onPressed: () {
+                                        String? giftId = item.partnerGiftId;
+                                        String? transactionId = item.partnerTransactionId;
+                                        if (giftId == null || transactionId == null) {
+                                          return;
+                                        }
+                                        PopupController.showPopupDetail(
+                                          giftId: giftId,
+                                          transactionId: transactionId,
+                                        );
+                                      },
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        width: double.infinity,
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15, vertical: 6),
+                                        decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color:
+                                                    AppColor.textViewDetailBonus),
+                                            borderRadius:
+                                                BorderRadius.circular(50)),
+                                        child: Text(localizations.view_detail,
+                                            style: TextStyle(
+                                                color: AppColor.textViewDetailBonus,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 14.sp)),
+                                      )),
+                                ),
                               )
                             ],
                           )),

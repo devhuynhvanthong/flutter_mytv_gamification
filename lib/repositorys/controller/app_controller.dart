@@ -28,11 +28,16 @@ class AppController {
   static Future<void> setupEnv(String? env) async {
     final isStaging = env == "staging";
     String pathPrefix = "assets/env";
-    String path = "$pathPrefix/pro.env";
-    if (isStaging) {
-      return await dotenv.load(fileName: "$pathPrefix/.env");
+    String pathPro = "$pathPrefix/pro.env";
+    String pathStaging = "$pathPrefix/pro.env";
+    try {
+      if (isStaging) {
+        return await dotenv.load(fileName: pathStaging);
+      }
+      await dotenv.load(fileName: pathPro);
+    } catch (e) {
+      await dotenv.load(fileName: pathPro);
     }
-    await dotenv.load(fileName: path);
   }
 
   static void exitActionBar({bool isBottomBar = true}) async {
@@ -70,7 +75,7 @@ class AppController {
 
   static void showToast(String msg,
       {Toast toastLength = Toast.LENGTH_SHORT,
-      ToastGravity gravity = ToastGravity.BOTTOM}) {
+        ToastGravity gravity = ToastGravity.BOTTOM}) {
     Fluttertoast.showToast(
         msg: msg,
         backgroundColor: Colors.white24,
@@ -79,16 +84,5 @@ class AppController {
         textColor: Colors.white,
         timeInSecForIosWeb: 1,
         fontSize: 16.sp);
-  }
-
-  static Future<T?> showBottomSheet<T>(BuildContext context, Widget widget,
-      {bool isFullScreen = false}) async {
-    return showModalBottomSheet<T>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        isScrollControlled: isFullScreen,
-        builder: (BuildContext context) {
-          return widget;
-        });
   }
 }

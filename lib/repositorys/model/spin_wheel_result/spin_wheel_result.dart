@@ -12,7 +12,8 @@ abstract class SpinWheelResult with _$SpinWheelResult {
     @JsonKey(name: "giftCode", fromJson: stringConverter) String? code,
     @JsonKey(name: "giftImage", fromJson: stringConverter) String? image,
     @JsonKey(name: "partnerGiftId", fromJson: stringConverter) String? giftId,
-    @JsonKey(name: "partnerTransactionId", fromJson: stringConverter) String? transactionId
+    @JsonKey(name: "partnerTransactionId", fromJson: stringConverter) String? transactionId,
+    @JsonKey(name: "remainTimes", fromJson: stringConverter) String? remainTimes
   }) = _SpinWheelResult;
 
   factory SpinWheelResult.fromJson(Map<String, dynamic> json) =>

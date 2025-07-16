@@ -12,11 +12,13 @@ class HomeState extends BaseState {
 
   HomeState restartSpinWheel(
       {required SpinWheelResult? spinWheelResult,
-      required bool isStopSpinWheel}) {
+      required bool isStopSpinWheel,
+      int? remainTimes}) {
+    MiniGame? mini = miniGame?.copyWith(remainTimes: remainTimes);
     return HomeState(
         isStopSpinWheel: isStopSpinWheel,
         spinWheelResult: spinWheelResult,
-        miniGame: miniGame);
+        miniGame: mini);
   }
 
   HomeState copyWith(

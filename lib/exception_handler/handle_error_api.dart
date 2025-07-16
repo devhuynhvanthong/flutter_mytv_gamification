@@ -29,10 +29,10 @@ abstract class HandleResponseApi {
   }
 
   @protected
-  void handleResponse<T>(BaseResponse response,
+  void handleResponse<T>(BaseResponse<T?> response,
       {required bool isShowError,
       required VoidCallback onSuccess,
-      required VoidCallback? onFailed,
+      Function(BaseResponse<T?>)? onFailed,
       required VoidCallback onFinally,
       required VoidCallback onRetry,
       required bool isReAuthenticate}) {
@@ -46,28 +46,33 @@ abstract class HandleResponseApi {
       case ResultCode.errorAuthed21:
       case ResultCode.errorAuthed22:
       case ResultCode.errorAuthed23:
-        _reAuthedApp();
+        isShowErrorLocal = true;
+        reAuthedApp();
         break;
       case ResultCode.errorAuthedGame:
         reAuthenticate(
             onError: () {
-              _logout();
+              logout();
               onFinally();
             },
             onRetry: onRetry);
         return;
       case ResultCode.errorEndTurn:
         isShowErrorLocal = true;
-        PopupController.showPopupSuccessGame(type: EnumPopupSuccessGame.turnEnds);
+        isShowErrorGame = true;
+        PopupController.showPopupSuccessGame(
+            type: EnumPopupSuccessGame.turnEnds);
         break;
       case ResultCode.deleteDevice:
+        isShowErrorLocal = true;
+        isShowErrorGame = true;
         _handleDeleteDevice(response.message);
         break;
       default:
         isShowErrorLocal = true;
     }
-    if((isShowErrorLocal) && onFailed != null) {
-      onFailed();
+    if ((isShowErrorLocal) && onFailed != null) {
+      onFailed(response);
     }
 
     onFinally();
@@ -77,9 +82,11 @@ abstract class HandleResponseApi {
     }
   }
 
-  void _logout() {}
+  @protected
+  void logout();
 
-  void _reAuthedApp() {}
+  @protected
+  void reAuthedApp();
 
   @protected
   Future<void> reAuthenticate(
@@ -90,11 +97,11 @@ abstract class HandleResponseApi {
   void _handleDeleteDevice(String? message) {
     BuildContext? rootContext = navigationContext();
     if (rootContext == null) {
-      return _logout();
+      return logout();
     }
 
     AppLocalizations localizations = AppLocalizations.of(rootContext)!;
     PopupController.showPopupDeleteDevice(rootContext,
-        message: message ?? localizations.validate_error_api, onLogin: _logout);
+        message: message ?? localizations.validate_error_api, onLogin: logout);
   }
 }

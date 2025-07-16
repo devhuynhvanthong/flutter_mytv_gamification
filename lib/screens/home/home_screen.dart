@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
@@ -36,30 +34,13 @@ class _HomeScreenState extends State<HomeScreen>
     with AutomaticKeepAliveClientMixin {
   final GameController _gameController = GetIt.instance.get<GameController>();
 
-  Timer? _initShow;
-  final ValueNotifier<double> _alphaSpinning = ValueNotifier(0);
-
   @override
   void initState() {
     super.initState();
-    _initShow = Timer.periodic(Duration(microseconds: 100), (timer) {
-      if (mounted) {
-        _alphaSpinning.value = timer.tick / 1000;
-        if (timer.tick >= 1000) {
-          _initShow?.cancel();
-        }
-      }
-    });
+
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       context.read<HomeBloc>().add(InitDataHomeEvent());
     });
-  }
-
-  @override
-  void dispose() {
-    _alphaSpinning.dispose();
-    _initShow?.cancel();
-    super.dispose();
   }
 
   @override
@@ -102,9 +83,9 @@ class _HomeScreenState extends State<HomeScreen>
                       BlocSelector<HomeBloc, HomeState, MiniGame?>(
                           selector: (state) => state.miniGame,
                           builder: (BuildContext context, state) {
-
                             return Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 0.02.sw),
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 0.02.sw),
                               child: AppBarHome(
                                   count: (state?.remainTimes ?? 0),
                                   onBack: () {
@@ -132,89 +113,81 @@ class _HomeScreenState extends State<HomeScreen>
                             (BuildContext context, BoxConstraints constraints) {
                           final paddingSize = constraints.maxHeight * 0.045;
                           final paddingSize2 = paddingSize * 0.4;
+                          final sizeWheel = constraints.maxHeight - paddingSize2 - paddingSize;
                           return Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 0.055.sw),
-                              child: BlocSelector<HomeBloc, HomeState, MiniGame?>(
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: 0.055.sw),
+                              child: BlocSelector<HomeBloc, HomeState,
+                                      MiniGame?>(
                                   selector: (HomeState state) => state.miniGame,
                                   builder: (BuildContext blocContext,
                                       MiniGame? state) {
                                     List<CtkmPresentMap> rewards =
                                         state?.ctkmPresentMap ?? [];
-                                    return Visibility(
-                                      visible: rewards.isNotEmpty == true,
-                                      replacement: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topCenter,
-                                              end: Alignment.bottomCenter,
-                                              colors: [
-                                                AppColor.luckyWheelTop,
-                                                AppColor.luckyWheelTop1,
-                                                AppColor.luckyWheelTop2,
-                                                AppColor.luckyWheelBottom1,
-                                                AppColor.luckyWheelBottom2,
-                                                AppColor.luckyWheelBottom
-                                              ],
+                                    bool isEmptyRewards = rewards.isNotEmpty;
+                                    return Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        Container(
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              gradient: LinearGradient(
+                                                begin: Alignment.topCenter,
+                                                end: Alignment.bottomCenter,
+                                                colors: [
+                                                  AppColor.luckyWheelTop,
+                                                  AppColor.luckyWheelTop1,
+                                                  AppColor.luckyWheelTop2,
+                                                  AppColor.luckyWheelBottom1,
+                                                  AppColor.luckyWheelBottom2,
+                                                  AppColor.luckyWheelBottom
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                          child: Padding(
-                                              padding:
-                                                  EdgeInsets.all(paddingSize),
-                                              child: Container(
-                                                  width: double.infinity,
-                                                  height: double.infinity,
-                                                  decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                          color: AppColor
-                                                              .luckyWheelBottom,
-                                                          width: paddingSize2)),
-                                                  child: Container(
+                                            child: Padding(
+                                                padding:
+                                                    EdgeInsets.all(paddingSize),
+                                                child: Container(
+                                                    width: double.infinity,
+                                                    height: double.infinity,
+                                                    decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                            color: AppColor
+                                                                .luckyWheelBottom,
+                                                            width:
+                                                                paddingSize2)),
+                                                    child: Container(
                                                       padding: EdgeInsets.all(
                                                           (paddingSize2 * 2) +
-                                                              (paddingSize * 2)),
+                                                              (paddingSize *
+                                                                  2)),
                                                       width: double.infinity,
                                                       height: double.infinity,
                                                       decoration: BoxDecoration(
-                                                          shape: BoxShape.circle,
+                                                          shape:
+                                                              BoxShape.circle,
                                                           border: Border.all(
                                                               color: Colors.red,
                                                               width:
                                                                   paddingSize2)),
-                                                      child: SizedBox(
-                                                        width:
-                                                            constraints.maxWidth *
-                                                                0.6,
-                                                        child: EmptyWidget(
-                                                            title: localizations
-                                                                .validate_wheel_empty,
-                                                            subTitle: localizations
-                                                                .validate_wheel_description_empty),
-                                                      ))))),
-                                      child: ValueListenableBuilder(
-                                          valueListenable: _alphaSpinning,
-                                          builder: (_, alpha, __) {
-                                            return AnimatedScale(
-                                              scale: alpha,
-                                              duration:
-                                                  Duration(milliseconds: 500),
-                                              curve: Curves.easeInOut,
-                                              child: LuckyWheelWidget(
-                                                  rewards: rewards,
-                                                  onStartSpinWheel: () {
-                                                    blocContext
-                                                        .read<HomeBloc>()
-                                                        .add(SpinWheel());
-                                                  },
-                                                  onSuccess: () {
-                                                    context
-                                                        .read<HomeBloc>()
-                                                        .add(ResetSpinWheel());
-                                                  }),
-                                            );
-                                          }),
+                                                    )))),
+                                        Container(
+                                          padding: EdgeInsets.all((paddingSize2 * 2) + paddingSize),
+                                          width: constraints.maxHeight,
+                                          height: constraints.maxHeight,
+                                          child: Visibility(
+                                              visible: isEmptyRewards,
+                                              replacement: EmptyWidget(
+                                                  title: localizations
+                                                      .validate_wheel_empty,
+                                                  subTitle: localizations
+                                                      .validate_wheel_description_empty),
+                                              child: _spinWheel(blocContext,
+                                                  rewards, sizeWheel)),
+                                        )
+                                      ],
                                     );
                                   }));
                         },
@@ -234,6 +207,18 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       ),
     );
+  }
+
+  Widget _spinWheel(
+      BuildContext context, List<CtkmPresentMap> rewards, double sizeWheel) {
+    return LuckyWheelWidget(
+        rewards: rewards,
+        onStartSpinWheel: () {
+          context.read<HomeBloc>().add(UseTurnSpinWheel());
+        },
+        onSuccess: () {
+          context.read<HomeBloc>().add(ResetSpinWheel());
+        });
   }
 
   @override

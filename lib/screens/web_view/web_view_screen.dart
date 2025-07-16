@@ -1,46 +1,52 @@
+import 'package:b2c_mytv_gamification_flutter/common_widget/loading/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 
 class WebViewScreen extends StatefulWidget {
   final String url;
-  final String title;
-  const WebViewScreen({super.key, required this.url, required this.title});
+
+  const WebViewScreen(this.url, {super.key, required});
 
   @override
   State<WebViewScreen> createState() => _WebViewScreenState();
 }
 
-class _WebViewScreenState extends State<WebViewScreen> {
+class _WebViewScreenState extends State<WebViewScreen>
+    with AutomaticKeepAliveClientMixin {
   late final WebViewController _controller;
+  final ValueNotifier<bool> _isLoading = ValueNotifier(true);
 
   @override
   void initState() {
     super.initState();
-    // Thiết lập WebViewController
     _controller = WebViewController()
+      ..setBackgroundColor(Colors.transparent)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(NavigationDelegate(
+        onPageFinished: (_) {
+          _isLoading.value = false;
+        },
+      ))
       ..loadRequest(Uri.parse(widget.url));
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColor.colorBackgroundCommon,
-        elevation: 0,
-        centerTitle: true,
-        // iconTheme: const IconThemeData(color: AppColor.primary),
-        title: Text(
-          widget.title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      body: WebViewWidget(controller: _controller),
-    );
+    super.build(context);
+
+    return Stack(children: [
+      WebViewWidget(controller: _controller),
+      ValueListenableBuilder(
+          valueListenable: _isLoading,
+          builder: (_, bool value, __) {
+            return Visibility(
+                visible: value,
+                child: LoadingProgressIndicator(isBackground: false));
+          })
+    ]);
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

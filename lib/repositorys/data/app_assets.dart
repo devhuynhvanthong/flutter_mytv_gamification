@@ -27,6 +27,8 @@ class AppAssets {
   static const String icEvaluateMission = 'assets/images/ic_evaluate_mission.png';
   static const String icTelevisionMission = 'assets/images/ic_television_mission.png';
   static const String icBuyPackageMission = 'assets/images/ic_buy_package_mission.png';
+  static const String icHourglass = 'assets/images/ic_hourglass.png';
+  static const String icCopy = 'assets/images/ic_copy.png';
 
   static const String animLoading = 'assets/images/anim/ic_loading_animation.json';
 

@@ -9,6 +9,7 @@ part 'mission.g.dart';
 abstract class Mission with _$Mission {
   const factory Mission({
     @JsonKey(name: "remainTimes") int? remainTimes,
+    @JsonKey(name: "minWatchTime", fromJson: stringConverter) String? minWatchTime,
     @JsonKey(name: "listMission") List<MissionItem>? listMission,
   }) = _Mission;
 

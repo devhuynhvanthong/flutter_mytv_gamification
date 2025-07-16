@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'dart:ui' as ui;
 
 import 'package:b2c_mytv_gamification_flutter/base/state/base_bloc.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
@@ -46,13 +47,14 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
   Future<void> _fetchMiniListGame(
       FetchMiniListGame event, Emitter<SplashState> emit) async {
+    _gameController.pushLogDNative("_fetchGeneralToken");
     return postRequester(Urls.initGameStore,
         isShowLoading: false,
         fromJsonT: (obj) => MiniGame.fromJson(obj as Map<String, dynamic>),
         onError: (_) {
           emit(state.copyWith(isErrorApi: true));
         },
-        onFailed: () {
+        onFailed: (_) {
           emit(state.copyWith(isErrorApi: true));
         },
         onSuccess: (response) {
@@ -71,6 +73,7 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
   Future<void> _fetchGeneralToken(
       FetchGeneralToken event, Emitter<SplashState> emit) async {
+    _gameController.pushLogDNative("_fetchGeneralToken");
     return postRequester(Urls.generateAuthed,
         isShowLoading: false,
         isReAuthenticate: false,
@@ -78,7 +81,7 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
         onError: (_) {
           emit(state.copyWith(isErrorApi: true));
         },
-        onFailed: () {
+        onFailed: (_) {
           emit(state.copyWith(isErrorApi: true));
         },
         onSuccess: (response) async {
@@ -99,7 +102,7 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
   Future<void> _loadDataSample(Emitter<SplashState> emit) async {
     final String response =
-        await rootBundle.loadString(AppAssets.sampleMiniGame);
+    await rootBundle.loadString(AppAssets.sampleMiniGame);
     final MiniGame data = MiniGame.fromJson(json.decode(response));
     _dataStorage.miniGame = data;
 

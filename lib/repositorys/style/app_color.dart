@@ -46,5 +46,9 @@ class AppColor {
   static const Color backGroundWebViewTop = Color(0xFFC81F10);
   static const Color backGroundWebViewBetween = Color(0xFFCD381F);
   static const Color backGroundWebViewBottom = Color(0xFFD55832);
+  static const Color backgroundDescNotifyArtifactDetail = Color(0xFFAD342A);
+  static const Color backgroundDescHtmlArtifactDetail = Color(0xFFCE3D21);
+  static const Color backgroundDataEVoucher = Color(0xFFB72E13);
+  static const Color textPinVoucher = Color(0xFFFFD60A);
 
 }

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 class LoadingProgressIndicator extends StatelessWidget {
-  const LoadingProgressIndicator({super.key, this.isBackground});
+  const LoadingProgressIndicator(
+      {super.key, this.isBackground, this.loadingColor});
+
   final bool? isBackground;
+  final Color? loadingColor;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +18,8 @@ class LoadingProgressIndicator extends StatelessWidget {
         children: [
           ModalBarrier(
             dismissible: false,
-            color: isBackground != false ? Color(0xB3000000) : Colors.transparent,
+            color:
+                isBackground != false ? Color(0xB3000000) : Colors.transparent,
           ),
           Center(
             child: Container(
@@ -23,7 +27,7 @@ class LoadingProgressIndicator extends StatelessWidget {
               height: size,
               color: Colors.transparent,
               alignment: Alignment.center,
-              child: CircularProgressIndicator(color: Colors.white),
+              child: CircularProgressIndicator(color: loadingColor ??Colors.white),
             ),
           )
         ],

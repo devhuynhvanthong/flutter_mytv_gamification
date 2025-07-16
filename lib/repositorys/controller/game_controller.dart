@@ -2,18 +2,20 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/enum/plugin_native/enum_query_view.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/authed/authed.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/device_info/device_info.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/profile/profile.dart';
+import 'package:b2c_mytv_gamification_flutter/router/router_config.dart';
 import 'package:b2c_mytv_gamification_flutter/services/secure_storage.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-
 
 final Stopwatch appStopwatch = Stopwatch();
 
@@ -21,25 +23,21 @@ final Stopwatch appStopwatch = Stopwatch();
 class GameController {
   static const String _keyMethodChannel = "gamification_channel";
   MethodChannel methodChannel = const MethodChannel(_keyMethodChannel);
+
   SessionManager get sessionManager => GetIt.instance<SessionManager>();
+
   DataStorage get _dataStorage => GetIt.instance.get<DataStorage>();
+  ValueNotifier<bool> isInitData = ValueNotifier<bool>(false);
 
   GameController() {
     methodChannel.setMethodCallHandler((call) async {
       log('----------- call.method: ${call.method} | call.arguments: ${call.arguments}');
+      pushLogDNative('----------- call.method: ${call.method} | call.arguments: ${call.arguments}');
       switch (call.method) {
-        case QueryNativeEventType.updateAppAuthed:
-          if(sessionManager.isActive()) {
-            String? accessToken = call.arguments;
-            if(accessToken != null) {
-              sessionManager.setAccessToken(accessToken);
-            } else {
-              throw Exception("accessToken is null");
-            }
-          }
+        case QueryNativeEventType.receiveNewTokenApp:
+          _updateTokenApp(call.arguments);
           break;
         case QueryNativeEventType.initData:
-          log("--------------initData func");
           _initData(call.arguments);
           break;
         default:
@@ -48,9 +46,20 @@ class GameController {
     });
   }
 
+  void _updateTokenApp(arguments) {
+    if (sessionManager.isActive()) {
+      String? accessToken = arguments;
+      if (accessToken != null) {
+        sessionManager.setAccessToken(accessToken);
+      } else {
+        throw Exception("accessToken is null");
+      }
+    }
+  }
+
   void pushGameAuthed() {
     Authed? authed = sessionManager.authed;
-    if(authed == null) {
+    if (authed == null) {
       throw Exception("Authed is null");
     }
     methodChannel.invokeMethod(QueryNativeEventType.updateGameAuthed, {
@@ -59,8 +68,16 @@ class GameController {
     });
   }
 
+  void pushAppAuthed() {
+    methodChannel.invokeMethod(QueryNativeEventType.updateAppAuthed);
+  }
+
   void pushMissionTelevision() {
     methodChannel.invokeMethod(QueryNativeEventType.missionTelevision);
+  }
+
+  void pushLoadedFrame() {
+    methodChannel.invokeMethod(QueryNativeEventType.loadedFrame);
   }
 
   void pushMissionMovie() {
@@ -79,6 +96,22 @@ class GameController {
     methodChannel.invokeMethod(QueryNativeEventType.closeGame);
   }
 
+  void pushLogDNative(String message) {
+    methodChannel.invokeMethod(QueryNativeEventType.logDNative, message);
+  }
+
+  void pushLogENative(String message) {
+    methodChannel.invokeMethod(QueryNativeEventType.logENative, message);
+  }
+
+  void pushUpdateMinWatchTime(String? minWatchTime) {
+    methodChannel.invokeMethod(QueryNativeEventType.updateMinWatchTime, minWatchTime);
+  }
+
+  void pushGoToGrab(String message) {
+    methodChannel.invokeMethod(QueryNativeEventType.goToGrab, message);
+  }
+
   void _initData(arguments) async {
     final deviceId = arguments['deviceId'];
     final memberId = arguments['memberId'];
@@ -88,6 +121,8 @@ class GameController {
     final env = arguments['env'];
     final serverTime = arguments['serverTime'];
 
+    pushLogDNative(
+        "deviceId: $deviceId | memberId: $memberId | profileId: $profileId | manufacturerId: $manufacturerId | accessToken: $accessToken | env: $env | serverTime: $serverTime");
     if (accessToken == null ||
         deviceId == null ||
         manufacturerId == null ||
@@ -99,18 +134,23 @@ class GameController {
 
     await AppController.setupEnv(env);
 
+    pushLogDNative("isInitData");
     _dataStorage.serverTime = serverTime;
     appStopwatch.start();
 
     sessionManager.setAccessToken(accessToken);
 
+    pushLogDNative("setAccessToken");
     await _setupDeviceInfo(manufacturerId);
+    pushLogDNative("_setupDeviceInfo");
     _dataStorage.profile = Profile(
       deviceId: deviceId,
       memberId: memberId,
       profileId: profileId,
     );
 
+    pushLogDNative("isInitData");
+    isInitData.value = true;
   }
 
   Future<void> _setupDeviceInfo(String manufacturerId) async {

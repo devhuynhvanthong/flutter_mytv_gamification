@@ -40,7 +40,8 @@ class MyBonusBloc extends BaseBloc<MyBonusEvent, MyBonusState> {
         onSuccess: (response) async {
           emit(state.copyWith(myBonus: response ?? []));
         },
-        onFailed: () {
+        isShowError: false,
+        onFailed: (_) {
           emit(state.copyWith(myBonus: []));
         },
         onError: (error) {
@@ -72,7 +73,8 @@ class MyBonusBloc extends BaseBloc<MyBonusEvent, MyBonusState> {
           }
           emit(state.copyWith(history: historyCurrent));
         },
-        onFailed: () {
+        isShowError: false,
+        onFailed: (_) {
           emit(state.copyWith(history: state.history ?? []));
         },
         onError: (error) {

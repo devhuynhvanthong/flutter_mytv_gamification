@@ -1,7 +1,7 @@
 import 'dart:developer';
 
+import 'package:b2c_mytv_gamification_flutter/common_widget/loading/loading_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../repositorys/data/app_assets.dart';
 
@@ -14,7 +14,9 @@ class ImageNetwork extends StatefulWidget {
       this.radius,
       this.width,
       this.height,
-      this.border});
+      this.border,
+      this.isShimmer,
+      this.loadingColor});
 
   final String? url;
   final EdgeInsets padding;
@@ -24,6 +26,8 @@ class ImageNetwork extends StatefulWidget {
   final double? width;
   final double? height;
   final Border? border;
+  final bool? isShimmer;
+  final Color? loadingColor;
 
   @override
   State<StatefulWidget> createState() {
@@ -102,14 +106,11 @@ class _ImageNetworkState extends State<ImageNetwork>
           if (loadingProgress == null) {
             return Padding(padding: widget.padding, child: child);
           } else {
-            return Shimmer.fromColors(
-                baseColor: Colors.grey.shade800,
-                highlightColor: Colors.grey.shade700,
-                child: Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  color: Colors.white,
-                ));
+            return Visibility(
+              visible: widget.isShimmer ?? true,
+              child: LoadingProgressIndicator(
+                  isBackground: false, loadingColor: widget.loadingColor),
+            );
           }
         }),
       ),

@@ -314,7 +314,8 @@ Widget _turnEnd(BuildContext context, VoidCallback onDismiss) {
           style: TextStyle(color: AppColor.textPopupSuccess),
           textAlign: TextAlign.center,
         ),
-        SubmitButton(localizations.text_button_empty_history, onClick: onDismiss)
+        SubmitButton(localizations.text_button_empty_history,
+            onClick: onDismiss)
       ],
     ),
   );
@@ -370,6 +371,7 @@ Widget _artifact(BuildContext context, SpinWheelResult spin) {
         ImageNetwork(
           spin.image,
           height: 0.11.sh,
+          fit: BoxFit.contain,
         ),
         Text(
           spin.name ?? "",
@@ -377,7 +379,14 @@ Widget _artifact(BuildContext context, SpinWheelResult spin) {
           textAlign: TextAlign.center,
         ),
         SubmitButton(localizations.view_detail, onClick: () {
-          PopupController.showPopupDetail(spin);
+          String? giftId = spin.giftId;
+          String? transactionId = spin.transactionId;
+          if (giftId == null || transactionId == null) {
+            return Navigator.pop(context);
+          }
+          PopupController.showPopupDetail(
+              giftId: giftId,
+              transactionId: transactionId);
         })
       ],
     ),

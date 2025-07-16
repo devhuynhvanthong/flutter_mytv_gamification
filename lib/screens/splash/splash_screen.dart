@@ -4,6 +4,7 @@ import 'dart:math' show min;
 
 import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
+import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
@@ -33,6 +34,7 @@ class _SplashScreenState extends State<SplashScreen>
     with AutomaticKeepAliveClientMixin {
   Timer? _timer;
   final DataStorage _dataStorage = GetIt.instance.get<DataStorage>();
+  final GameController _gameController = GetIt.instance.get<GameController>();
 
   @override
   void initState() {
@@ -44,12 +46,19 @@ class _SplashScreenState extends State<SplashScreen>
       double maxTime = (tickUnit * 15) / 10;
       AppLocalizations localizations = AppLocalizations.of(context)!;
 
-      bool isLoadedData = false;
+      _gameController.isInitData.addListener(() {
+        _gameController.pushLogDNative("isInitData addListener| ${_dataStorage.isActive()}");
+        if(_dataStorage.isActive()) {
+          context.read<SplashBloc>().add(FetchInitData());
+        }
+      });
+
+      _gameController.pushLoadedFrame();
+
       _timer = Timer.periodic(Duration(milliseconds: tickUnit), (timer) {
         SplashState state = context.read<SplashBloc>().state;
         Duration currentPosition = state.currentPosition;
 
-        log("----SplashScreen: currentPosition: $currentPosition");
         if (timer.tick >= maxTime) {
           PopupController.showPopupMessage(
               context, localizations.validate_error_api);
@@ -61,22 +70,17 @@ class _SplashScreenState extends State<SplashScreen>
           return timer.cancel();
         }
 
-        if(_dataStorage.isActive() && !isLoadedData) {
-          context.read<SplashBloc>().add(FetchInitData());
-          isLoadedData = true;
-        }
-
         context
             .read<SplashBloc>()
             .add(IncreaseCurrentPosition(Duration(seconds: 1)));
       });
-
     });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _gameController.isInitData.dispose();
     AppController.enterActionBar();
     super.dispose();
   }
@@ -118,7 +122,7 @@ class _SplashScreenState extends State<SplashScreen>
                             horizontal: paddingHorizontalSeekbar),
                         child: SeekBarWidget(
                             currentPosition:
-                                currentPosition > max ? max : currentPosition),
+                            currentPosition > max ? max : currentPosition),
                       ),
                       Text("${min(100, percent.toInt())}%",
                           style: TextStyle(

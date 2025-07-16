@@ -36,16 +36,7 @@ final routerConfig = GoRouter(
             );
           }),
       GoRoute(
-          path: Routes.webViewScreen,
-          builder: (context, state) {
-            final urlLoad =
-                state.uri.queryParameters[QueryRouterParams.urlLoad] ?? "";
-            final title =
-                state.uri.queryParameters[QueryRouterParams.title] ?? "";
-            return WebViewScreen(url: urlLoad, title: title);
-          }),
-      GoRoute(
-        path: Routes.myBonusScreen,
+          path: Routes.myBonusScreen,
           builder: (context, state) {
             final remainTimes =
                 state.uri.queryParameters[QueryRouterParams.remainTimes] ?? "0";

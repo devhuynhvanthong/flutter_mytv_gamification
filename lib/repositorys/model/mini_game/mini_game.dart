@@ -2,6 +2,7 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/model/ctkm_present_map
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'mini_game.freezed.dart';
+
 part 'mini_game.g.dart';
 
 @freezed

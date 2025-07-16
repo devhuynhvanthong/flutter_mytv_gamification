@@ -7,12 +7,14 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/model/spin_wheel_resul
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_theme.dart';
 import 'package:b2c_mytv_gamification_flutter/router/router_config.dart';
+import 'package:b2c_mytv_gamification_flutter/state_management/detail_artifact_state/detail_artifact_bloc.dart';
 import 'package:b2c_mytv_gamification_flutter/state_management/home_state/home_event.dart';
 import 'package:b2c_mytv_gamification_flutter/widget/background_screen/background_screen.dart';
 import 'package:b2c_mytv_gamification_flutter/widget/detail_artifact/detail_artifact.dart';
 import 'package:b2c_mytv_gamification_flutter/widget/popup/popup_message.dart';
 import 'package:b2c_mytv_gamification_flutter/widget/popup/popup_success_game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PopupController {
   PopupController._privateConstructor();
@@ -80,7 +82,9 @@ class PopupController {
         });
   }
 
-  static Future<void> showPopupDetail(SpinWheelResult spinWheelResult) async {
+  static Future<void> showPopupDetail(
+      {required String giftId,
+      required String transactionId}) async {
     showDialog<void>(
         context: rootKey.currentContext!,
         useSafeArea: false,
@@ -91,7 +95,11 @@ class PopupController {
                   child: SizedBox(
                 width: double.infinity,
                 height: double.infinity,
-                child: DetailArtifactWidget(item: spinWheelResult),
+                child: BlocProvider<DetailArtifactBloc>(
+                    create: (_) => DetailArtifactBloc(),
+                    child: DetailArtifactWidget(
+                        giftId: giftId,
+                        transactionId: transactionId)),
               )),
             ),
           );

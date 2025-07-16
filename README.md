@@ -143,37 +143,37 @@ GetIt.instance<EnvironmentApp>().getBaseUrl()
 
 #### Thư viện sử dụng:
 
-| **Tên thư viện**             | **Phiên bản** | **Mô tả**                                                                          |
-|------------------------------|---------------|------------------------------------------------------------------------------------|
-| ***flutter_bloc***           | 9.1.1         | Quản lý state của ứng dụng                                                         |
-| ***equatable***              | 2.0.7         | Hỗ trợ xử lý so sánh model                                                         |
-| ***lottie***                 | 3.3.1         | Load ảnh động                                                                      |
-| ***encrypt***                | 5.0.3         | Dùng mã hóa (Tân dụng mã hóa các link player)                                      |
-| ***flutter_svg***            | 2.0.17        | Load ảnh svg                                                                       |
-| ***flutter_screenutil***     | 5.9.3         | Đơn vị responsive                                                                  |
-| ***get_it***                 | 8.0.3         | Đăng ký dependency injection                                                       |
-| ***injectable***             | 2.5.0         | Hộ trợ cấu hình DI đơn giản hơn bằng anontation                                    |
-| ***dio***                    | 5.8.0+1       | Resfull API                                                                        |
-| ***dio_http_formatter***     | 3.3.0         | Convertor Resfull api                                                              |
-| ***flutter_secure_storage*** | 9.2.4         | Lưu trữ dữ liệu local mã hóa ASE, truy cập chậm, nên lưu dữ liệu nhạy cảm          |
-| ***shared_preferences***     | 2.5.3         | Lưu trữ dữ liệu local không mã hóa, truy cập nhanh, nên lưu dữ liệu không nhạy cảm |
-| ***sqflite***                | 2.4.2         | Sql local - lưu trữ dữ liệu dạng bảng                                              |
-| ***path***                   | 1.9.1         | Để xử lý đường dẫn khi mở database trên các nền tảng khác nhau                     |
-| ***freezed_annotation***     | 3.0.0         | Hỗ trợ trong việc tạo model                                                        |
-| ***shimmer***                | 2.0.0         | Tạo các shimmer load ảnh                                                           |
-| ***miniplayer***             | 1.0.1         | Drag minimum màn hình player                                                       |
-| ***cupertino_icons***        | 1.0.2         | Load icons local                                                                   |
-| ***flutter_dotenv***         | 5.2.1         | Biến môi trường                                                                    |
-| ***fluttertoast***           | 8.2.12        | Hiển thị toast                                                                     |
-| ***device_info_plus***       | 11.4.0        | Lấy deviceId                                                                       |
-| ***package_info_plus***      | 8.3.0         | Lấy thông tin ứng dụng như versionName, versionCode                                |
-| ***pin_code_fields***        | 8.0.1         | Widget nhập mã OTP                                                                 |
-| ***android_id***             | 0.4.0         | Lấy DeviceID của Android                                                           |
-| ***webview_flutter***        | 4.0.7         | Nhúng trực tiếp một WebView                                                        |
-| ***tuple***                  | 2.0.2         | Cung cấp cấu trúc dữ liệu tuple.                                                   |
-| ***share_plus***             | 11.0.0        | Shared view trong player                                                           |
-| ***google_fonts***           | ^6.2.1        | Font google                                                                        |
-| ***flutter_fortune_wheel***  | ^1.3.2        | Vòng quay                                                                          |
+| **Tên thư viện**                      | **Phiên bản** | **Mô tả**                                                                          |
+|---------------------------------------|---------------|------------------------------------------------------------------------------------|
+| ***flutter_bloc***                    | 9.1.1         | Quản lý state của ứng dụng                                                         |
+| ***equatable***                       | 2.0.7         | Hỗ trợ xử lý so sánh model                                                         |
+| ***lottie***                          | 3.3.1         | Load ảnh động                                                                      |
+| ***encrypt***                         | 5.0.3         | Dùng mã hóa (Tân dụng mã hóa các link player)                                      |
+| ***flutter_svg***                     | 2.0.17        | Load ảnh svg                                                                       |
+| ***flutter_screenutil***              | 5.9.3         | Đơn vị responsive                                                                  |
+| ***get_it***                          | 8.0.3         | Đăng ký dependency injection                                                       |
+| ***injectable***                      | 2.5.0         | Hộ trợ cấu hình DI đơn giản hơn bằng anontation                                    |
+| ***dio***                             | 5.8.0+1       | Resfull API                                                                        |
+| ***dio_http_formatter***              | 3.3.0         | Convertor Resfull api                                                              |
+| ***flutter_secure_storage***          | 9.2.4         | Lưu trữ dữ liệu local mã hóa ASE, truy cập chậm, nên lưu dữ liệu nhạy cảm          |
+| ***shared_preferences***              | 2.5.3         | Lưu trữ dữ liệu local không mã hóa, truy cập nhanh, nên lưu dữ liệu không nhạy cảm |
+| ***sqflite***                         | 2.4.2         | Sql local - lưu trữ dữ liệu dạng bảng                                              |
+| ***path***                            | 1.9.1         | Để xử lý đường dẫn khi mở database trên các nền tảng khác nhau                     |
+| ***freezed_annotation***              | 3.0.0         | Hỗ trợ trong việc tạo model                                                        |
+| ***shimmer***                         | 2.0.0         | Tạo các shimmer load ảnh                                                           |
+| ***miniplayer***                      | 1.0.1         | Drag minimum màn hình player                                                       |
+| ***cupertino_icons***                 | 1.0.2         | Load icons local                                                                   |
+| ***flutter_dotenv***                  | 5.2.1         | Biến môi trường                                                                    |
+| ***fluttertoast***                    | 8.2.12        | Hiển thị toast                                                                     |
+| ***device_info_plus***                | 11.4.0        | Lấy deviceId                                                                       |
+| ***package_info_plus***               | 8.3.0         | Lấy thông tin ứng dụng như versionName, versionCode                                |
+| ***pin_code_fields***                 | 8.0.1         | Widget nhập mã OTP                                                                 |
+| ***android_id***                      | 0.4.0         | Lấy DeviceID của Android                                                           |
+| ***webview_flutter***                 | 4.0.7         | Nhúng trực tiếp một WebView                                                        |
+| ***tuple***                           | 2.0.2         | Cung cấp cấu trúc dữ liệu tuple.                                                   |
+| ***share_plus***                      | 11.0.0        | Shared view trong player                                                           |
+| ***google_fonts***                    | ^6.2.1        | Font google                                                                        |
+| ***flutter_widget_from_html_core***   | ^0.16.0       | Load Text Html                                                                     |
 
 ### 🎀Cấu trúc thư mục
 

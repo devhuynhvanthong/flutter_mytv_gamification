@@ -5,7 +5,7 @@ enum class CommendAction(val value: String) {
 }
 
 enum class EventType(val value: String) {
-    INIT_DATA("initData"),
+    INIT_DATA("init_data"),
     AUTHED_APP("authed_app"),
     AUTHED_GAME("authed_game"),
     MISSION_TELEVISION("mission_television"),

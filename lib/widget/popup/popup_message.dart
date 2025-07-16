@@ -4,7 +4,6 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/routes.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_color.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/style/app_theme.dart';
-import 'package:b2c_mytv_gamification_flutter/router/router_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
@@ -30,8 +29,11 @@ class PopupMessage extends StatelessWidget {
       MessagePopupWidget(msg),
       TextButton(
           onPressed: () {
-            final currentRoute = GoRouter.of(context).state.matchedLocation;
-            if(currentRoute == Routes.splashScreen) {
+            final currentRoute = GoRouter
+                .of(context)
+                .state
+                .matchedLocation;
+            if (currentRoute == Routes.splashScreen) {
               gameController.pushCloseGame();
             } else {
               Navigator.of(context).pop();
@@ -47,7 +49,9 @@ class PopupMessage extends StatelessWidget {
               ),
               child: Text(localizations.cancel,
                   style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold))))
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15.sp))))
     ]);
   }
 }
