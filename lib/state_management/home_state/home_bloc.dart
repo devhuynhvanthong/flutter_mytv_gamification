@@ -136,6 +136,10 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
             spinWheelResult =
                 SpinWheelResult().copyWith(code: EnumTypeReward.wish.value);
           } else {
+            if(response.isAddTurn()) {
+              int remainTimes = (miniGame.remainTimes ?? 0) + 1;
+              miniGame = miniGame.copyWith(remainTimes: remainTimes);
+            }
             spinWheelResult = response;
           }
 
@@ -143,6 +147,7 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
           return emit(state.copyWith(
             isStopSpinWheel: false,
             spinWheelResult: spinWheelResult,
+            miniGame: miniGame
           ));
         });
   }

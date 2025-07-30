@@ -378,16 +378,19 @@ Widget _artifact(BuildContext context, SpinWheelResult spin) {
           style: TextStyle(color: AppColor.textPopupSuccess),
           textAlign: TextAlign.center,
         ),
-        SubmitButton(localizations.view_detail, onClick: () {
-          String? giftId = spin.giftId;
-          String? transactionId = spin.transactionId;
-          if (giftId == null || transactionId == null) {
-            return Navigator.pop(context);
-          }
-          PopupController.showPopupDetail(
-              giftId: giftId,
-              transactionId: transactionId);
-        })
+        Visibility(
+          visible: !spin.isAddTurn(),
+          child: SubmitButton(localizations.view_detail, onClick: () {
+            String? giftId = spin.giftId;
+            String? transactionId = spin.transactionId;
+            if (giftId == null || transactionId == null) {
+              return Navigator.pop(context);
+            }
+            PopupController.showPopupDetail(
+                giftId: giftId,
+                transactionId: transactionId);
+          }),
+        )
       ],
     ),
   );
