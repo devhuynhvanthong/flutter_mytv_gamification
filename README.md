@@ -93,11 +93,9 @@ iOS⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀�
 
 - Build project:
 
-| Nền tảng   | **Android**                 | **iOS**                     |
-|------------|-----------------------------|-----------------------------|
-| Release    | `flutter build apk`         | `flutter build ios`         |
-| Debug      | `flutter build apk --debug` | `flutter build ios --debug` |
-| AAB/IPA    | `flutter build appbundle`   | `flutter build ipa`         |
+| Nền tảng   | **Android**         | **iOS**                     |
+|------------|---------------------|-----------------------------|
+| Release    | `flutter build aar` | `flutter build ios`         |
 
 ### 🎀Biến môi trường
 
@@ -140,86 +138,6 @@ GetIt.instance<EnvironmentApp>().getBaseUrl()
 | ***Dart***              | Ngôn ngữ chính lập trình flutter   |
 | ***Kotlin, Java, XML*** | Lập trình android native           |
 | ***Swift***             | Lập trình iOS native               |
-
-#### Thư viện sử dụng:
-
-| **Tên thư viện**                      | **Phiên bản** | **Mô tả**                                                                          |
-|---------------------------------------|---------------|------------------------------------------------------------------------------------|
-| ***flutter_bloc***                    | 9.1.1         | Quản lý state của ứng dụng                                                         |
-| ***equatable***                       | 2.0.7         | Hỗ trợ xử lý so sánh model                                                         |
-| ***lottie***                          | 3.3.1         | Load ảnh động                                                                      |
-| ***encrypt***                         | 5.0.3         | Dùng mã hóa (Tân dụng mã hóa các link player)                                      |
-| ***flutter_svg***                     | 2.0.17        | Load ảnh svg                                                                       |
-| ***flutter_screenutil***              | 5.9.3         | Đơn vị responsive                                                                  |
-| ***get_it***                          | 8.0.3         | Đăng ký dependency injection                                                       |
-| ***injectable***                      | 2.5.0         | Hộ trợ cấu hình DI đơn giản hơn bằng anontation                                    |
-| ***dio***                             | 5.8.0+1       | Resfull API                                                                        |
-| ***dio_http_formatter***              | 3.3.0         | Convertor Resfull api                                                              |
-| ***flutter_secure_storage***          | 9.2.4         | Lưu trữ dữ liệu local mã hóa ASE, truy cập chậm, nên lưu dữ liệu nhạy cảm          |
-| ***shared_preferences***              | 2.5.3         | Lưu trữ dữ liệu local không mã hóa, truy cập nhanh, nên lưu dữ liệu không nhạy cảm |
-| ***sqflite***                         | 2.4.2         | Sql local - lưu trữ dữ liệu dạng bảng                                              |
-| ***path***                            | 1.9.1         | Để xử lý đường dẫn khi mở database trên các nền tảng khác nhau                     |
-| ***freezed_annotation***              | 3.0.0         | Hỗ trợ trong việc tạo model                                                        |
-| ***shimmer***                         | 2.0.0         | Tạo các shimmer load ảnh                                                           |
-| ***miniplayer***                      | 1.0.1         | Drag minimum màn hình player                                                       |
-| ***cupertino_icons***                 | 1.0.2         | Load icons local                                                                   |
-| ***flutter_dotenv***                  | 5.2.1         | Biến môi trường                                                                    |
-| ***fluttertoast***                    | 8.2.12        | Hiển thị toast                                                                     |
-| ***device_info_plus***                | 11.4.0        | Lấy deviceId                                                                       |
-| ***package_info_plus***               | 8.3.0         | Lấy thông tin ứng dụng như versionName, versionCode                                |
-| ***pin_code_fields***                 | 8.0.1         | Widget nhập mã OTP                                                                 |
-| ***android_id***                      | 0.4.0         | Lấy DeviceID của Android                                                           |
-| ***webview_flutter***                 | 4.0.7         | Nhúng trực tiếp một WebView                                                        |
-| ***tuple***                           | 2.0.2         | Cung cấp cấu trúc dữ liệu tuple.                                                   |
-| ***share_plus***                      | 11.0.0        | Shared view trong player                                                           |
-| ***google_fonts***                    | ^6.2.1        | Font google                                                                        |
-| ***flutter_widget_from_html_core***   | ^0.16.0       | Load Text Html                                                                     |
-
-### 🎀Cấu trúc thư mục
-
-```
-project/
-├── android/─────────────────────────── # Chứa code Android native
-├── ios/─────────────────────────────── # Chứa code iOS native
-├── assets/──────────────────────────── # Chứa các resource như image, video, audio,...
-│   ├── env/─────────────────────────── # Chứa các file config môi trường
-│   ├── images/──────────────────────── # Chứa các file hình ảnh
-├── lib/─────────────────────────────── # Chứa code flutter chính
-│   ├── base/────────────────────────── # Chứa các class base như BasePageState, BaseBloc, BaseEvent và BaseState
-│   ├── common_widget/───────────────── # Chứa code UI dùng chung cho nhiều màn hình và quan trọng là nó có thể dùng đi dùng lại cho nhiều dự án.
-│   │                                     Ví dụ common_dialog, common_app_bar, common_scaffold,…
-│   │                                     Thì mỗi dự án khác nhau, ta chỉ cần vào thay đổi một chút về style cho phù hợp với dự án đó là có thể dùng được
-│   ├── di/──────────────────────────── # Chứa các cấu hình Dependency injection
-│   ├── exception_handler/───────────── # Nơi tập trung xử lý tất cả lỗi có thể xảy ra trong toàn project.
-│   ├── helper/──────────────────────── # Chứa các class Helper chỉ dùng cho module app.
-│   ├── navigation/──────────────────── # Nơi khai báo các màn hình và các dialog, bottom sheet được sử dụng trong app
-│   ├── repositorys/─────────────────── # Chứa các giá trị dữ liệu của project.
-│   │   ├── configs/─────────────────── # Chứa các cấu hình trong ứng dụng như setting dark/light mode.
-│   │   ├── constant/────────────────── # Chứa giá trị không thay đổi.
-│   │   ├── controller/──────────────── # Chứa các controller của project.
-│   │   ├── data/────────────────────── # Chứa các dữ liệu như url, data_store, link assets.
-│   │   │   ├── app_assets_image.dart── # Class chứa các link hình ảnh.
-│   │   │   ├── urls.dart────────────── # Class chứa các link url khác.
-│   │   │   ├── data_store.dart──────── # Class dữ liệu khác như channel, channel cate,...
-│   │   │   ├── customer.dart────────── # Class dữ liệu người dùng
-│   │   │   ├── routes.dart──────────── # Class path route
-│   │   ├── enum/────────────────────── # Chứa các giá trị enum.
-│   │   ├── model/───────────────────── # Chứa model dữ liệu.
-│   │   ├── style/───────────────────── # Chứa giá trị style để code UI như Colors, Dimens và các Text Styles.
-│   ├── router/──────────────────────── # Chứa các cấu hình router của project.
-│   ├── screens/─────────────────────── # Chứa các class màn hình của app
-│   ├── services/────────────────────── # Chứa các dịch vụ như api
-│   ├── state_management/────────────── # Nơi quản lý các state trạng thái
-│   ├── utils/───────────────────────── # Chứa các class tiện ích utils trong ứng dụng
-│   ├── widget/──────────────────────── # Chứa các code UI dùng chung cho nhiều màn hình.
-│   │                                     Ví dụ app_text_field, circle_image,…
-│   │                                     Thường là những group views mà lặp đi lặp lại ở nhiều màn hình như Login, Register,...
-│   └── main.dart────────────────────── # Hàm main chính ứng dụng bắt đầu chạy
-├── pubspec.yaml─────────────────────── # Chứa các cấu hình và dependency của project
-├── README.md────────────────────────── # File giới thiệu và hướng dẫn sử dụng một dự án
-├── .gitignore───────────────────────── # Bỏ qua các file/thư mục commit trong git
-└── test/────────────────────────────── # Thư mục viết các unit test
-```
 
 ### 🎀Dependency Injection
 
@@ -383,8 +301,8 @@ class AppBloc extends BaseBloc<AppEvent, AppState> {
 
 **- Lưu ý:**
 
- \+ Khai báo lắng nghe các sự kiện và hàm sử lý trong constructer \
- \+ ***AppBloc() : super(AppState())*** là khởi tạo giá trị ban đầu
+\+ Khai báo lắng nghe các sự kiện và hàm sử lý trong constructer \
+\+ ***AppBloc() : super(AppState())*** là khởi tạo giá trị ban đầu
 
 ```
   AppBloc() : super(AppState()) {
@@ -414,3 +332,31 @@ class SplashScreen extends StatelessWidget {
 }
 ```
 
+
+### 🎀Plugin Native Player
+
+#### Method channel: class: QueryNativeAction
+
+| **Key**                    | **Mô tả**            |
+|----------------------------|----------------------|
+| ***gamification_channel*** | gamification channel |
+
+#### Query: class: QueryNativeEventType
+
+| **Key**                        | **Field Params**                                                                             | **Type**       | **Mô tả**                                             |
+|--------------------------------|----------------------------------------------------------------------------------------------|----------------|-------------------------------------------------------|
+| ***init_data***                | deviceId, memberId, profileId, manufacturerId, accessToken, env (staging/online), serverTime | String         | Bắn data từ native lên flutter lúc start app          |
+| ***authed_app***               | _                                                                                            | _              | ReAuthed App                                          |
+| ***new_token_app***            | _                                                                                            | String         | Bắn token mới từ native khi ReAuthed authed_app       |
+| ***loaded_frame***             | _                                                                                            | _              | Nhận sự kiện từ Flutter để native bắn event init_data |
+| ***authed_game***              | user_hash_code, token_game                                                                   | String, String | Flutter bắn Data Authed của Game                      |
+| ***mission_television***       | _                                                                                            | _              | Nhiệm vụ xem truyền hình                              |
+| ***mission_movie***            | _                                                                                            | _              | Nhiệm vụ xem vod                                      |
+| ***mission_buy_package***      | _                                                                                            | _              | Nhiệm vụ mua gói                                      |
+| ***mission_evaluate***         | _                                                                                            | _              | Nhiệm vụ đánh giá app                                 |
+| ***mission_evaluate_success*** | _                                                                                            | _              | Native bắn sự kiện đánh giá app thành công (option)   |
+| ***close_game***               | _                                                                                            | _              | Tắt màn hình game                                     |
+| ***log_d_native***             | _                                                                                            | String         | Flutter bắn log Debug                                 |
+| ***log_e_native***             | _                                                                                            | String         | Flutter bắn log Error                                 |
+| ***go_to_grab***               | _                                                                                            | String         | Flutter bắn sự kiện nhẩy qua grap                     |
+| ***min_watch_time***           | _                                                                                            | String         | Flutter bắn dữ liệu minWatchTime trong nhiệm vụ       |
