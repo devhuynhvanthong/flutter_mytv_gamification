@@ -29,15 +29,20 @@ class MissionBloc extends BaseBloc<MissionEvent, MissionState> {
     return postRequester(Urls.getListMission,
         fromJsonT: (obj) => Mission.fromJson(obj as Map<String, dynamic>),
         onError: (_) {
-          emit(state.copyWith(isErrorApi: true));
+          emit(state.copyWith(mission: Mission(listMission: [])));
         },
+        onFailed: (_) {
+          emit(state.copyWith(mission: Mission(listMission: [])));
+        },
+        isShowError: false,
+        isShowLoading: false,
         onSuccess: (response) {
           if (response != null) {
             AppController.updateCountTurn(response.remainTimes);
             _gameController.pushUpdateMinWatchTime(response.minWatchTime);
             emit(state.copyWith(mission: response));
           } else {
-            emit(state.copyWith(isErrorApi: true));
+            emit(state.copyWith(mission: Mission(listMission: [])));
           }
         });
   }

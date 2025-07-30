@@ -14,7 +14,7 @@ class HomeState extends BaseState {
       {required SpinWheelResult? spinWheelResult,
       required bool isStopSpinWheel,
       int? remainTimes}) {
-    MiniGame? mini = miniGame?.copyWith(remainTimes: remainTimes);
+    MiniGame? mini = miniGame?.copyWith(remainTimes: remainTimes ?? miniGame?.remainTimes);
     return HomeState(
         isStopSpinWheel: isStopSpinWheel,
         spinWheelResult: spinWheelResult,

@@ -28,7 +28,9 @@ class HomeBloc extends BaseBloc<HomeEvent, HomeState> {
   final DataStorage _dataStorage = GetIt.instance.get<DataStorage>();
 
   void _initDataHomeEvent(InitDataHomeEvent event, Emitter<HomeState> emit) {
-    emit(state.copyWith(miniGame: _dataStorage.miniGame));
+    try {
+      emit(state.copyWith(miniGame: _dataStorage.miniGame));
+    } catch (e) {}
   }
 
   void _resetSpinWheel(ResetSpinWheel event, Emitter<HomeState> emit) {

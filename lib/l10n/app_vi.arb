@@ -72,5 +72,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "validate_mission_empty": "Chưa có nhiệm vụ!",
+  "validate_mission_description_empty": "Danh sách nhiệm vụ đang được cập nhật"
 }

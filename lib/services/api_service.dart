@@ -87,8 +87,8 @@ class ApiService extends HandleResponseApi {
   Dio get _dioBaseService => Dio(BaseOptions(
     queryParameters: _mQueryDefaults,
     baseUrl: _environment.getBaseUrl(),
-    connectTimeout: const Duration(seconds: 60),
-    receiveTimeout: const Duration(seconds: 60),
+    connectTimeout: const Duration(seconds: 40),
+    receiveTimeout: const Duration(seconds: 40),
     headers: _mHeaderDefault(),
   ))
     ..interceptors.add(_interceptor);

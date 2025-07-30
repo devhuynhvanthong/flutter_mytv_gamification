@@ -34,12 +34,12 @@ abstract class ArtifactDetail with _$ArtifactDetail {
 
 extension ArtifactDetailExtension on ArtifactDetail {
   bool isArtifact() {
-    return presentType == EnumTypeReward.artifact.value;
+    return presentCode == EnumTypeReward.artifact.value;
   }
 
   bool isGrab() {
     return presentCode == EnumTypeReward.eVoucher.value &&
-        presentType?.contains(EnumCodeRewardEVoucher.grap.value) == true && voucher != null;
+        presentType?.contains(EnumCodeRewardEVoucher.grap.value) == true && voucher?.voucherCode != null;
   }
 
   bool isCGV() {

@@ -115,43 +115,40 @@ class _DetailArtifactWidget extends State<DetailArtifactWidget> {
                                         fit: BoxFit.contain),
                                     Visibility(
                                         visible: detail.isArtifact(),
-                                        child: Transform.translate(
-                                          offset: Offset(0, -0.045.sh),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                                color: AppColor
-                                                    .backgroundDescNotifyArtifactDetail,
-                                                borderRadius:
-                                                BorderRadius.circular(
-                                                    AppTheme
-                                                        .radiusDefault)),
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 0.05.sw,
-                                                vertical: 0.05.sw),
-                                            child: Row(
-                                              spacing: 15,
-                                              mainAxisSize: MainAxisSize.min,
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                              children: [
-                                                Image.asset(
-                                                    AppAssets.icHourglass,
-                                                    width: 0.1.sw,
-                                                    height: 0.1.sw,
-                                                    fit: BoxFit.cover),
-                                                Expanded(
-                                                  child: Text(
-                                                    localizations
-                                                        .desc_notify_artifact_detail,
-                                                    style: TextStyle(
-                                                        fontSize: 13.sp,
-                                                        color: Colors.white),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              color: AppColor
+                                                  .backgroundDescNotifyArtifactDetail,
+                                              borderRadius:
+                                              BorderRadius.circular(
+                                                  AppTheme
+                                                      .radiusDefault)),
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 0.03.sw,
+                                              vertical: 0.03.sw),
+                                          child: Row(
+                                            spacing: 15,
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                            children: [
+                                              Image.asset(
+                                                  AppAssets.icHourglass,
+                                                  width: 0.1.sw,
+                                                  height: 0.1.sw,
+                                                  fit: BoxFit.cover),
+                                              Expanded(
+                                                child: Text(
+                                                  localizations
+                                                      .desc_notify_artifact_detail,
+                                                  style: TextStyle(
+                                                      fontSize: 13.sp,
+                                                      color: Colors.white),
+                                                ),
+                                              )
+                                            ],
                                           ),
                                         )),
                                     Expanded(
@@ -175,6 +172,7 @@ class _DetailArtifactWidget extends State<DetailArtifactWidget> {
                                               child: Column(
                                                 spacing: 10,
                                                 mainAxisSize: MainAxisSize.min,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
                                                   _dataEVoucher(
                                                       context, detail),

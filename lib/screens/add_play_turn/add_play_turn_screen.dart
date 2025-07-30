@@ -77,8 +77,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
           child: SafeArea(
             child: Column(spacing: 0.02.sh, children: [
               Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: 0.06.sw, vertical: 0.01.sh),
+                padding: EdgeInsets.symmetric(
+                    horizontal: 0.06.sw, vertical: 0.01.sh),
                 child: AppBarHome(
                     count: state.mission?.remainTimes ?? 0,
                     onBack: () {
@@ -121,7 +121,12 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                 child: LoadingProgressIndicator(
                                     isBackground: false));
                           }
-
+                          if (missions.isEmpty) {
+                            return EmptyWidget(
+                                title: localizations.validate_mission_empty,
+                                subTitle: localizations
+                                    .validate_mission_description_empty);
+                          }
                           if (missions.isEmpty) {
                             return Container(
                               height: constraints.maxHeight,
@@ -133,7 +138,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   EmptyWidget(
-                                      title: localizations.text_title_empty_bonus,
+                                      title:
+                                          localizations.text_title_empty_bonus,
                                       subTitle: localizations
                                           .text_subtitle_empty_bonus),
                                   ButtonEmptyWidget(
@@ -199,7 +205,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                             CrossAxisAlignment.center,
                                         children: [
                                           Image.asset(iconMission,
-                                              fit: BoxFit.cover, width: 0.10.sw),
+                                              fit: BoxFit.cover,
+                                              width: 0.10.sw),
                                           Expanded(
                                               child: Column(
                                             spacing: 6,
@@ -221,8 +228,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                                       fontWeight:
                                                           FontWeight.bold)),
                                               Text(mission.description ?? "",
-                                                  style:
-                                                      TextStyle(fontSize: 12.sp)),
+                                                  style: TextStyle(
+                                                      fontSize: 12.sp)),
                                               Visibility(
                                                   visible: mission.getCode() ==
                                                       EnumMissionCode.video,
@@ -245,7 +252,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                                                     context,
                                                                 BoxConstraints
                                                                     constraints) {
-                                                              double percentMax =
+                                                              double
+                                                                  percentMax =
                                                                   constraints
                                                                           .maxWidth /
                                                                       (mission.progressTotal ??
@@ -261,9 +269,8 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                                                         .maxWidth),
                                                                 decoration: BoxDecoration(
                                                                     borderRadius:
-                                                                        BorderRadius
-                                                                            .circular(
-                                                                                50),
+                                                                        BorderRadius.circular(
+                                                                            50),
                                                                     color: AppColor
                                                                         .onProcessComplete),
                                                                 alignment:
@@ -272,8 +279,10 @@ class _AddPlayTurnScreenState extends State<AddPlayTurnScreen>
                                                                 child: Padding(
                                                                   padding:
                                                                       const EdgeInsets
-                                                                          .all(2),
-                                                                  child: Text("",
+                                                                          .all(
+                                                                          2),
+                                                                  child: Text(
+                                                                      "",
                                                                       style: TextStyle(
                                                                           color: Colors
                                                                               .transparent,

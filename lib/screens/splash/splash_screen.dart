@@ -58,10 +58,16 @@ class _SplashScreenState extends State<SplashScreen>
       _timer = Timer.periodic(Duration(milliseconds: tickUnit), (timer) {
         SplashState state = context.read<SplashBloc>().state;
         Duration currentPosition = state.currentPosition;
-
+        if(state.isErrorApi == true) {
+          return _timer?.cancel();
+        }
         if (timer.tick >= maxTime) {
-          PopupController.showPopupMessage(
-              context, localizations.validate_error_api);
+          if(_dataStorage.isLoadedMiniGame()) {
+            context.go(Routes.homeScreen);
+          } else {
+            PopupController.showPopupMessage(
+                context, localizations.validate_error_api);
+          }
           return _timer?.cancel();
         }
         if (currentPosition >= Duration(seconds: 100)) {

@@ -29,7 +29,7 @@ class AppController {
     final isStaging = env == "staging";
     String pathPrefix = "assets/env";
     String pathPro = "$pathPrefix/pro.env";
-    String pathStaging = "$pathPrefix/pro.env";
+    String pathStaging = "$pathPrefix/.env";
     try {
       if (isStaging) {
         return await dotenv.load(fileName: pathStaging);

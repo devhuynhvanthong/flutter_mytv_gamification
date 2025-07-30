@@ -34,6 +34,14 @@ class DataStorage {
     return dateTime.add(appStopwatch.elapsed);
   }
 
+  bool isLoadedMiniGame() {
+    try {
+      return miniGame.ctkmPresentMap != null;
+    } catch (e) {
+      return false;
+    }
+  }
+
   bool isLoadedImages() {
     List<ui.Image>? images = prizeImages;
     List<CtkmPresentMap>? listRewards;

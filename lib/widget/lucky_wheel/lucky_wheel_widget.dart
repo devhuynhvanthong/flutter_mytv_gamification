@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:math' hide log;
 import 'dart:ui' as ui;
 
+import 'package:b2c_mytv_gamification_flutter/l10n/generated/app_localizations.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/popup_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
@@ -12,8 +13,10 @@ import 'package:b2c_mytv_gamification_flutter/repositorys/model/ctkm_present_map
 import 'package:b2c_mytv_gamification_flutter/repositorys/model/spin_wheel_result/spin_wheel_result.dart';
 import 'package:b2c_mytv_gamification_flutter/state_management/home_state/home_bloc.dart';
 import 'package:b2c_mytv_gamification_flutter/state_management/home_state/home_state.dart';
+import 'package:b2c_mytv_gamification_flutter/widget/empty/empty_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
 
 import 'wheel_painter.dart';
@@ -43,7 +46,7 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
   final _dataStorage = GetIt.instance.get<DataStorage>();
   late final List<ui.Image> _prizeImages = _dataStorage.prizeImages ?? [];
   static const int _indexDefault = -1;
-  static const  int _indexError = -2;
+  static const int _indexError = -2;
 
   double get _rateItem => 2 * pi / widget.rewards.length;
   final double _speedDefault = 0.23;
@@ -162,6 +165,7 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    AppLocalizations localizations = AppLocalizations.of(context)!;
 
     return MultiBlocListener(
       listeners: [
@@ -169,40 +173,53 @@ class _LuckyWheelWidgetState extends State<LuckyWheelWidget>
             listenWhen: (previous, current) =>
                 previous.spinWheelResult != current.spinWheelResult,
             listener: (BuildContext context, state) {
-          log("------selectedIndexBlocListener: spinWheelResult | ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
-          SpinWheelResult? spinWheelResult = state.spinWheelResult;
-          if (spinWheelResult == null || _isResultReceived) {
-            return;
-          }
+              log("------selectedIndexBlocListener: spinWheelResult | ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
+              SpinWheelResult? spinWheelResult = state.spinWheelResult;
+              if (spinWheelResult == null || _isResultReceived) {
+                return;
+              }
 
-          final nameRewardReceived = spinWheelResult.name?.trim().toLowerCase();
+              final nameRewardReceived =
+                  spinWheelResult.name?.trim().toLowerCase();
 
-          final indexBonus = widget.rewards.indexWhere((element) =>
-              element.name.trim().toLowerCase() == nameRewardReceived);
+              final indexBonus = widget.rewards.indexWhere((element) =>
+                  (element.name ?? "").trim().toLowerCase() ==
+                  nameRewardReceived);
 
-          if (indexBonus >= 0) {
-            _spinWheelResult = spinWheelResult;
-            _pushStopSpinning(indexBonus);
-          } else {
-            _pushStopSpinning(indexBonus);
-          }
-        }),
+              if (indexBonus >= 0) {
+                _spinWheelResult = spinWheelResult;
+                _pushStopSpinning(indexBonus);
+              } else {
+                _pushStopSpinning(indexBonus);
+              }
+            }),
         BlocListener<HomeBloc, HomeState>(
             listenWhen: (previous, current) =>
                 previous.isStopSpinWheel != current.isStopSpinWheel,
             listener: (BuildContext context, state) {
-          log("------selectedIndexBlocListener: ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
-          if (state.isStopSpinWheel == true) {
-            _spinWheelResult = null;
-            _stopSpinning();
-          }
-        }),
+              log("------selectedIndexBlocListener: ${state.isStopSpinWheel} | ${state.spinWheelResult} | $_isResultReceived");
+              if (state.isStopSpinWheel == true) {
+                _spinWheelResult = null;
+                _stopSpinning();
+              }
+            }),
       ],
       child: AspectRatio(
         aspectRatio: 1,
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             final sizeBody = min(constraints.maxWidth, constraints.maxHeight);
+            if (_prizeImages.isEmpty) {
+              return Container(
+                width: sizeBody,
+                padding: EdgeInsets.all(0.1.sw),
+                child: Center(
+                    child: EmptyWidget(
+                        title: localizations.validate_wheel_empty,
+                        subTitle:
+                            localizations.validate_wheel_description_empty)),
+              );
+            }
             return Stack(
               alignment: Alignment.center,
               children: [

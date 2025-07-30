@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'dart:ui' as ui;
 
 import 'package:b2c_mytv_gamification_flutter/base/state/base_bloc.dart';
-import 'package:b2c_mytv_gamification_flutter/repositorys/controller/app_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/controller/game_controller.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/app_assets.dart';
 import 'package:b2c_mytv_gamification_flutter/repositorys/data/data_store.dart';
@@ -85,6 +84,9 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
           emit(state.copyWith(isErrorApi: true));
         },
         onSuccess: (response) async {
+          if (response == null) {
+            return emit(state.copyWith(isErrorApi: true));
+          }
           _sessionManager.authed = response;
           _gameController.pushGameAuthed();
           emit(state.copyWith(
@@ -102,7 +104,7 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
   Future<void> _loadDataSample(Emitter<SplashState> emit) async {
     final String response =
-    await rootBundle.loadString(AppAssets.sampleMiniGame);
+        await rootBundle.loadString(AppAssets.sampleMiniGame);
     final MiniGame data = MiniGame.fromJson(json.decode(response));
     _dataStorage.miniGame = data;
 
@@ -126,7 +128,7 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
       } else {
         index++;
       }
-      final image = await _loadImageFromUrl(item.icon);
+      final image = await _loadImageFromUrl(item.icon ?? "");
       log("----Load image: image: $image");
       images.add(image);
       add(IncreaseCurrentPosition(Duration(seconds: 2)));

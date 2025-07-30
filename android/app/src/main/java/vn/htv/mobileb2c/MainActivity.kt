@@ -43,12 +43,12 @@ class MainActivity : FlutterActivity() {
     fun pushInitData() {
         val params = HashMap<String, String>()
         params.put("deviceId", "5887058")
-        params.put("memberId", "41372339")
-        params.put("profileId", "288630731")
-        params.put("manufacturerId", "424343372a17e860")
+        params.put("memberId", "1000023596")
+        params.put("profileId", "304136300")
+        params.put("manufacturerId", "126f8c2afe762845")
         params.put("env", "staging")
         params.put("serverTime", getCurrentFormattedTime())
-        params.put("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjowLCJpcCI6IjE0LjE2MS4yNS43NSIsIm1hbnVmYWN0dXJlcl9pZCI6IjQyNDM0MzM3MmExN2U4NjAiLCJleHBpcmUiOjE3NTI4MDI4MzAsImJvZHkiOiJNVUxUSVNDUkVFTi0tRUNPLS0zNjU1NTI3OC0tNDI0MzQzMzcyYTE3ZTg2MCIsImlhdCI6MTc1MjcxMjgzMH0.xmJah9GdHYv4pC5nGJQ8N_OaW7cSdE36NAm3lX5fyuE")
+        params.put("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjowLCJpcCI6IjE0LjE2MS4yNS43NSIsIm1hbnVmYWN0dXJlcl9pZCI6IjEyNmY4YzJhZmU3NjI4NDUiLCJleHBpcmUiOjE3NTM5MzAwNDksImJvZHkiOiJNVUxUSVNDUkVFTi0tRUNPLS0xMDAwMDIzNTk2LS0xMjZmOGMyYWZlNzYyODQ1IiwiaWF0IjoxNzUzODQwMDQ5fQ.kHyNIG6WE8P_uUIwhN0mk9c0hXHYRldywkaFOX6lrPM")
 
         methodChannel.invokeMethod(EventType.INIT_DATA.value, params)
     }
